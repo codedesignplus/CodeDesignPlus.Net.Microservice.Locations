@@ -44,6 +44,11 @@ public class LocationSeedService(
 {
     private static readonly Guid SystemUserId = Guid.Parse("10000000-0000-0000-0000-000000000001");
 
+    /// <summary>
+    /// Los paises con division administrativa sembrada: cada uno tiene sus cuatro JSON <c>seed-{pais}-*.json</c>.
+    /// </summary>
+    public static readonly string[] SeededCountries = ["co", "mx"];
+
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         await Task.Delay(TimeSpan.FromSeconds(5), stoppingToken);
@@ -63,21 +68,27 @@ public class LocationSeedService(
                 (CountrySeed x) => x.Id, x => $"{x.Name} ({x.Alpha2})",
                 x => CountryAggregate.Create(x.Id, x.Name, x.Alpha2, x.Alpha3, x.Code, x.PhoneCode, x.Capital, x.IdCurrency, x.Timezone, x.NameNative!, x.Region!, x.SubRegion!, x.Latitude, x.Longitude, x.Flag, true, SystemUserId), stoppingToken);
 
-            await SeedAsync(stateRepository, "seed-co-states.json", "states",
-                (StateSeed x) => x.Id, x => x.Name,
-                x => StateAggregate.Create(x.Id, x.IdCountry, x.Code, x.Name, SystemUserId), stoppingToken);
+            // Division administrativa por pais: estados, ciudades, localidades y barrios. Colombia (DANE y catastros
+            // municipales) y Mexico (INEGI para estados, municipios y localidades urbanas; SEPOMEX para las colonias),
+            // pendings/791.
+            foreach (var country in SeededCountries)
+            {
+                await SeedAsync(stateRepository, $"seed-{country}-states.json", $"states ({country})",
+                    (StateSeed x) => x.Id, x => x.Name,
+                    x => StateAggregate.Create(x.Id, x.IdCountry, x.Code, x.Name, SystemUserId), stoppingToken);
 
-            await SeedAsync(cityRepository, "seed-co-cities.json", "cities",
-                (CitySeed x) => x.Id, x => x.Name,
-                x => CityAggregate.Create(x.Id, x.IdState, x.Name, x.Timezone, SystemUserId), stoppingToken);
+                await SeedAsync(cityRepository, $"seed-{country}-cities.json", $"cities ({country})",
+                    (CitySeed x) => x.Id, x => x.Name,
+                    x => CityAggregate.Create(x.Id, x.IdState, x.Name, x.Timezone, SystemUserId), stoppingToken);
 
-            await SeedAsync(localityRepository, "seed-co-localities.json", "localities",
-                (LocalitySeed x) => x.Id, x => x.Name,
-                x => LocalityAggregate.Create(x.Id, x.IdCity, x.Name, SystemUserId), stoppingToken);
+                await SeedAsync(localityRepository, $"seed-{country}-localities.json", $"localities ({country})",
+                    (LocalitySeed x) => x.Id, x => x.Name,
+                    x => LocalityAggregate.Create(x.Id, x.IdCity, x.Name, SystemUserId), stoppingToken);
 
-            await SeedAsync(neighborhoodRepository, "seed-co-neighborhoods.json", "neighborhoods",
-                (NeighborhoodSeed x) => x.Id, x => x.Name,
-                x => NeighborhoodAggregate.Create(x.Id, x.IdLocality, x.Name, SystemUserId), stoppingToken);
+                await SeedAsync(neighborhoodRepository, $"seed-{country}-neighborhoods.json", $"neighborhoods ({country})",
+                    (NeighborhoodSeed x) => x.Id, x => x.Name,
+                    x => NeighborhoodAggregate.Create(x.Id, x.IdLocality, x.Name, SystemUserId), stoppingToken);
+            }
 
             await SeedAsync(timezoneRepository, "seed-timezones.json", "timezones",
                 (TimezoneSeed x) => x.Id, x => x.Name,

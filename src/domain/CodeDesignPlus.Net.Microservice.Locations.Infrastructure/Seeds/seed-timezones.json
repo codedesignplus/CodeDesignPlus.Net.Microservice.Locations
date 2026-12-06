@@ -4057,5 +4057,180 @@
       "+12:00"
     ],
     "currentOffset": "+12:00"
+  },
+  {
+    "id": "471b4ea1-49b0-510c-8484-28d46c1d60e8",
+    "name": "America/Tijuana",
+    "aliases": [
+      "Mexico/BajaNorte",
+      "America/Ensenada",
+      "America/Santa_Isabel"
+    ],
+    "location": {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "latitude": 32.5149,
+      "longitude": -117.0382
+    },
+    "offsets": [
+      "-08:00",
+      "-07:00"
+    ],
+    "currentOffset": "-08:00"
+  },
+  {
+    "id": "1758680f-77de-506f-bce0-0e565da6a81f",
+    "name": "America/Hermosillo",
+    "aliases": [],
+    "location": {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "latitude": 29.0729,
+      "longitude": -110.9559
+    },
+    "offsets": [
+      "-07:00"
+    ],
+    "currentOffset": "-07:00"
+  },
+  {
+    "id": "9bbf4408-ce5a-5d42-bc52-bfc519c91014",
+    "name": "America/Mazatlan",
+    "aliases": [
+      "Mexico/BajaSur"
+    ],
+    "location": {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "latitude": 23.2494,
+      "longitude": -106.4111
+    },
+    "offsets": [
+      "-07:00"
+    ],
+    "currentOffset": "-07:00"
+  },
+  {
+    "id": "cca574c9-aeac-5203-be53-f189bcabb38b",
+    "name": "America/Bahia_Banderas",
+    "aliases": [],
+    "location": {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "latitude": 20.803,
+      "longitude": -105.246
+    },
+    "offsets": [
+      "-06:00"
+    ],
+    "currentOffset": "-06:00"
+  },
+  {
+    "id": "7ba24fe2-5979-531e-9f73-e31b206b8f41",
+    "name": "America/Chihuahua",
+    "aliases": [],
+    "location": {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "latitude": 28.632,
+      "longitude": -106.0691
+    },
+    "offsets": [
+      "-06:00"
+    ],
+    "currentOffset": "-06:00"
+  },
+  {
+    "id": "a190b965-8dea-5bf0-b794-a26b2b291f79",
+    "name": "America/Ciudad_Juarez",
+    "aliases": [],
+    "location": {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "latitude": 31.6904,
+      "longitude": -106.4245
+    },
+    "offsets": [
+      "-07:00",
+      "-06:00"
+    ],
+    "currentOffset": "-07:00"
+  },
+  {
+    "id": "a81bcf4c-ac0f-57bf-92c6-1b7f7e90d2e0",
+    "name": "America/Ojinaga",
+    "aliases": [],
+    "location": {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "latitude": 29.5662,
+      "longitude": -104.4167
+    },
+    "offsets": [
+      "-06:00",
+      "-05:00"
+    ],
+    "currentOffset": "-06:00"
+  },
+  {
+    "id": "367b938d-1434-5c37-b99b-91ae83864802",
+    "name": "America/Monterrey",
+    "aliases": [],
+    "location": {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "latitude": 25.6866,
+      "longitude": -100.3161
+    },
+    "offsets": [
+      "-06:00"
+    ],
+    "currentOffset": "-06:00"
+  },
+  {
+    "id": "8520eaf6-4981-52c2-9b8d-e2745bba2764",
+    "name": "America/Matamoros",
+    "aliases": [],
+    "location": {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "latitude": 25.869,
+      "longitude": -97.5027
+    },
+    "offsets": [
+      "-06:00",
+      "-05:00"
+    ],
+    "currentOffset": "-06:00"
+  },
+  {
+    "id": "ba323f35-3b75-56f4-92cd-3b5ca55dce60",
+    "name": "America/Merida",
+    "aliases": [],
+    "location": {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "latitude": 20.9674,
+      "longitude": -89.5926
+    },
+    "offsets": [
+      "-06:00"
+    ],
+    "currentOffset": "-06:00"
+  },
+  {
+    "id": "1e7542a2-eb87-5e27-8b28-538b3d0d71ac",
+    "name": "America/Cancun",
+    "aliases": [],
+    "location": {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "latitude": 21.1619,
+      "longitude": -86.8515
+    },
+    "offsets": [
+      "-05:00"
+    ],
+    "currentOffset": "-05:00"
   }
 ]

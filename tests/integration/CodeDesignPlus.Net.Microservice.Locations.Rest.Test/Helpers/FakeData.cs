@@ -134,15 +134,17 @@ public class FakeData
             IdLocality = Locality.Id
         };
 
+        // Una zona que ningún país ni ciudad sembrados usa: con una sembrada (antes «America/New_York», la de
+        // Estados Unidos), borrarla dependía de ganarle la carrera a la siembra de fondo (pendings/791).
         Timezone = new()
         {
             Id = Guid.NewGuid(),
-            Name = "America/New_York",
-            Aliases = ["EST5EDT, US/Eastern"],
-            CurrentOffset = "-04 (EDT)",
-            Offsets = ["-05", "-04"],
+            Name = "Pacific/Chatham",
+            Aliases = ["NZ-CHAT"],
+            CurrentOffset = "+12:45",
+            Offsets = ["+12:45", "+13:45"],
             IsActive = true,
-            Location = Location.Create("US", "United States", 40.7128, -74.0060)
+            Location = Location.Create("NZ", "New Zealand", -43.9535, -176.5597)
         };
 
 

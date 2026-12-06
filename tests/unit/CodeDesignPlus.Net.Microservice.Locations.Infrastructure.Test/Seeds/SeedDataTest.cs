@@ -31,11 +31,67 @@ public class SeedDataTest
     private static readonly List<CurrencySeed> Currencies = Load<CurrencySeed>("seed-currencies.json");
     private static readonly List<RegionSeed> Regions = Load<RegionSeed>("seed-regions.json");
     private static readonly List<CountrySeed> Countries = Load<CountrySeed>("seed-countries.json");
-    private static readonly List<StateSeed> States = Load<StateSeed>("seed-co-states.json");
-    private static readonly List<CitySeed> Cities = Load<CitySeed>("seed-co-cities.json");
-    private static readonly List<LocalitySeed> Localities = Load<LocalitySeed>("seed-co-localities.json");
-    private static readonly List<NeighborhoodSeed> Neighborhoods = Load<NeighborhoodSeed>("seed-co-neighborhoods.json");
+    private static readonly List<StateSeed> States = LoadAll<StateSeed>("states");
+    private static readonly List<CitySeed> Cities = LoadAll<CitySeed>("cities");
+    private static readonly List<LocalitySeed> Localities = LoadAll<LocalitySeed>("localities");
+    private static readonly List<NeighborhoodSeed> Neighborhoods = LoadAll<NeighborhoodSeed>("neighborhoods");
     private static readonly List<TimezoneSeed> Timezones = Load<TimezoneSeed>("seed-timezones.json");
+
+    /// <summary>
+    /// Une el catálogo de todos los países sembrados, como lo siembra <see cref="LocationSeedService"/>.
+    /// </summary>
+    private static List<T> LoadAll<T>(string catalog) =>
+        [.. LocationSeedService.SeededCountries.SelectMany(country => Load<T>($"seed-{country}-{catalog}.json"))];
+
+    private static readonly Guid Mexico = Guid.Parse("1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3");
+
+    private static CitySeed MexicanCity(string state, string city) =>
+        Cities.Single(c => c.Name == city && States.Single(s => s.Id == c.IdState).Name == state);
+
+    [Fact]
+    public void Mexico_HasItsThirtyTwoStatesAndEveryMunicipality()
+    {
+        var states = States.Where(x => x.IdCountry == Mexico).Select(x => x.Id).ToHashSet();
+
+        Assert.Equal(32, states.Count);
+        Assert.Equal(2478, Cities.Count(x => states.Contains(x.IdState)));
+    }
+
+    /// <summary>
+    /// México tiene varias zonas: cada municipio lleva la suya, y la frontera norte sigue el horario de verano de
+    /// Estados Unidos (pendings/791).
+    /// </summary>
+    [Theory]
+    [InlineData("Baja California", "Tijuana", "America/Tijuana")]
+    [InlineData("Sonora", "Hermosillo", "America/Hermosillo")]
+    [InlineData("Sinaloa", "Mazatlán", "America/Mazatlan")]
+    [InlineData("Nayarit", "Bahía de Banderas", "America/Bahia_Banderas")]
+    [InlineData("Chihuahua", "Chihuahua", "America/Chihuahua")]
+    [InlineData("Chihuahua", "Juárez", "America/Ciudad_Juarez")]
+    [InlineData("Chihuahua", "Ojinaga", "America/Ojinaga")]
+    [InlineData("Nuevo León", "Monterrey", "America/Monterrey")]
+    [InlineData("Tamaulipas", "Reynosa", "America/Matamoros")]
+    [InlineData("Coahuila de Zaragoza", "Piedras Negras", "America/Matamoros")]
+    [InlineData("Yucatán", "Mérida", "America/Merida")]
+    [InlineData("Quintana Roo", "Benito Juárez", "America/Cancun")]
+    [InlineData("Ciudad de México", "Cuauhtémoc", "America/Mexico_City")]
+    [InlineData("Jalisco", "Guadalajara", "America/Mexico_City")]
+    public void MexicanMunicipalities_CarryTheirOwnTimezone(string state, string city, string timezone)
+    {
+        Assert.Equal(timezone, MexicanCity(state, city).Timezone);
+    }
+
+    /// <summary>
+    /// Cancún es una localidad del municipio Benito Juárez, y sus colonias cuelgan de ella.
+    /// </summary>
+    [Fact]
+    public void Cancun_IsAnUrbanLocalityOfBenitoJuarez_WithItsColonias()
+    {
+        var benitoJuarez = MexicanCity("Quintana Roo", "Benito Juárez");
+        var cancun = Localities.Single(x => x.IdCity == benitoJuarez.Id && x.Name == "Cancún");
+
+        Assert.True(Neighborhoods.Count(x => x.IdLocality == cancun.Id) > 100);
+    }
 
     [Fact]
     public void Ids_AreUniqueInEachCatalog()

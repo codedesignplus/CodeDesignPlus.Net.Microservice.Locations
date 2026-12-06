@@ -1,0 +1,194 @@
+[
+  {
+    "id": "8f2a2a7d-d0f9-500e-9605-4f906b67837b",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "01",
+    "name": "Aguascalientes"
+  },
+  {
+    "id": "a66bc9fc-ed42-5e79-bcf7-a39213f7d7d5",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "02",
+    "name": "Baja California"
+  },
+  {
+    "id": "69707199-1e53-50d4-87d8-1bd35a45d96b",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "03",
+    "name": "Baja California Sur"
+  },
+  {
+    "id": "81c82ada-0982-521e-b480-744c0ba67d03",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "04",
+    "name": "Campeche"
+  },
+  {
+    "id": "1045776c-cdd2-5273-b481-dd5b0773b18e",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "05",
+    "name": "Coahuila de Zaragoza"
+  },
+  {
+    "id": "74198144-7dd9-536b-99fc-b032ae8fe8e1",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "06",
+    "name": "Colima"
+  },
+  {
+    "id": "983f48c5-3666-5b6f-85e7-396f9c3de85e",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "07",
+    "name": "Chiapas"
+  },
+  {
+    "id": "91ebd867-bc46-51e8-8218-c7da53c7dc18",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "08",
+    "name": "Chihuahua"
+  },
+  {
+    "id": "0ca1c301-f9cb-57a8-984d-41bfc5968f67",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "09",
+    "name": "Ciudad de México"
+  },
+  {
+    "id": "ea61487f-8b04-5a30-90e7-5bf37e2b81c5",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "10",
+    "name": "Durango"
+  },
+  {
+    "id": "e4ad9218-0717-59f7-8a19-47da708851fe",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "11",
+    "name": "Guanajuato"
+  },
+  {
+    "id": "b428fc06-3eef-5902-a6d2-4a28e2a66942",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "12",
+    "name": "Guerrero"
+  },
+  {
+    "id": "56019cea-23f2-5d5e-a284-5cd3fc87b3b1",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "13",
+    "name": "Hidalgo"
+  },
+  {
+    "id": "47b929fc-acf1-5578-8767-0d7d6f702c00",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "14",
+    "name": "Jalisco"
+  },
+  {
+    "id": "440e211e-7534-5893-8358-aa206cf87053",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "15",
+    "name": "México"
+  },
+  {
+    "id": "1ac69092-7dc4-540e-817b-5fcc259617d5",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "16",
+    "name": "Michoacán de Ocampo"
+  },
+  {
+    "id": "d3504aa2-a60c-5ddc-ad5c-d80135e00693",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "17",
+    "name": "Morelos"
+  },
+  {
+    "id": "492efe0d-d0e6-5e4c-bada-aa007f63173a",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "18",
+    "name": "Nayarit"
+  },
+  {
+    "id": "41ea046d-f48d-5c1f-9235-35a9332f06b7",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "19",
+    "name": "Nuevo León"
+  },
+  {
+    "id": "607ccdd0-a280-5344-811a-f62d02b35527",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "20",
+    "name": "Oaxaca"
+  },
+  {
+    "id": "50bf6038-5cec-5d36-a6ee-b2e1486667fe",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "21",
+    "name": "Puebla"
+  },
+  {
+    "id": "a4f51c6c-d722-591a-9d34-30a71bcd4ec9",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "22",
+    "name": "Querétaro"
+  },
+  {
+    "id": "61861b2d-421c-55b7-93d6-ca434a18d667",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "23",
+    "name": "Quintana Roo"
+  },
+  {
+    "id": "9cf8bee6-1c2d-506c-9c14-eb22ae1be8ab",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "24",
+    "name": "San Luis Potosí"
+  },
+  {
+    "id": "4403fa14-641b-5ac8-b3d6-e84cfc6fc8e9",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "25",
+    "name": "Sinaloa"
+  },
+  {
+    "id": "e7f0096c-0944-5115-8cd4-905fe1b98b9b",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "26",
+    "name": "Sonora"
+  },
+  {
+    "id": "9c2c4684-62b4-523c-b596-33535846294e",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "27",
+    "name": "Tabasco"
+  },
+  {
+    "id": "f785740d-bc3d-568c-8b8c-b4a4a1399918",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "28",
+    "name": "Tamaulipas"
+  },
+  {
+    "id": "1c563b29-d9a9-5ca4-8908-7698b7f8cd22",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "29",
+    "name": "Tlaxcala"
+  },
+  {
+    "id": "f1ddfb05-071a-5800-a970-da32c837abb2",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "30",
+    "name": "Veracruz de Ignacio de la Llave"
+  },
+  {
+    "id": "5132663d-7e2b-5e57-a5a7-0967630aeb14",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "31",
+    "name": "Yucatán"
+  },
+  {
+    "id": "510a140c-8434-5c56-bcef-fa0c5bdb20bb",
+    "idCountry": "1ae50a7e-f2a5-4e69-adc8-0f98c5664ed3",
+    "code": "32",
+    "name": "Zacatecas"
+  }
+]
