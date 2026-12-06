@@ -20,6 +20,11 @@ public class CurrencyControllerTest : ServerBase<Program>, IClassFixture<Server<
             x.Add("RabbitMQ:UserName", "guest");
             x.Add("RabbitMQ:Password", "guest");
             x.Add("Security:ValidAudiences:0", Guid.NewGuid().ToString());
+            x.Add("Security:ValidIssuer", "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0");
+            x.Add("ServiceBus:Enable", "false");
+            x.Add("RabbitMQ:Enable", "true");
+            // The compose stack does not wait for RabbitMQ to accept connections; give the first connection up to 50 s.
+            x.Add("RabbitMQ:RetryInterval", "5000");
         };
     }
 
@@ -60,6 +65,8 @@ public class CurrencyControllerTest : ServerBase<Program>, IClassFixture<Server<
         Assert.Equal(fakeData.CreateCurrency.Id, currency.Id);
         Assert.Equal(fakeData.CreateCurrency.Name, currency.Name);
         Assert.Equal(fakeData.CreateCurrency.Code, currency.Code);
+        Assert.Equal(fakeData.CreateCurrency.NumericCode, currency.NumericCode);
+        Assert.Equal(fakeData.CreateCurrency.DecimalDigits, currency.DecimalDigits);
         Assert.Equal(fakeData.CreateCurrency.Symbol, currency.Symbol);
 
     }
@@ -83,6 +90,8 @@ public class CurrencyControllerTest : ServerBase<Program>, IClassFixture<Server<
         Assert.Equal(data.Id, currency.Id);
         Assert.Equal(data.Name, currency.Name);
         Assert.Equal(data.Code, currency.Code);
+        Assert.Equal(data.NumericCode, currency.NumericCode);
+        Assert.Equal(data.DecimalDigits, currency.DecimalDigits);
         Assert.Equal(data.Symbol, currency.Symbol);
     }
 
@@ -107,6 +116,8 @@ public class CurrencyControllerTest : ServerBase<Program>, IClassFixture<Server<
         Assert.Equal(data.Id, currency.Id);
         Assert.Equal(data.Name, currency.Name);
         Assert.Equal(data.Code, currency.Code);
+        Assert.Equal(data.NumericCode, currency.NumericCode);
+        Assert.Equal(data.DecimalDigits, currency.DecimalDigits);
         Assert.Equal(data.Symbol, currency.Symbol);
     }
 

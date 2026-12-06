@@ -149,9 +149,11 @@ public class FakeData
         CreateCurrency = new()
         {
             Id = Currency.Id,
-            Name = "Dollar",
-            Code = "USD",
-            Symbol = "$"
+            Name = Currency.Name,
+            Code = Currency.Code,
+            NumericCode = Currency.NumericCode,
+            DecimalDigits = Currency.DecimalDigits,
+            Symbol = Currency.Symbol
         };
 
 
@@ -221,6 +223,8 @@ public class FakeData
             Id = Currency.Id,
             Name = "Pesos",
             Code = "COP",
+            NumericCode = 170,
+            DecimalDigits = 2,
             Symbol = "$",
             IsActive = true
         };
