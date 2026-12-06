@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Authorization;
 using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.Country.DataTransferObjects;
@@ -14,6 +15,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 /// <param name="mapper">Mapper instance for mapping between DTOs and commands/queries.</param>
 [Route("api/[controller]")]
 [ApiController]
+[Description("Países")]
 public class CountryController(IMediator mediator, IMapper mapper) : ControllerBase
 {
     /// <summary>
@@ -26,6 +28,7 @@ public class CountryController(IMediator mediator, IMapper mapper) : ControllerB
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A page of countries.</returns>
     [HttpGet]
+    [Description("Consultar los países")]
     [AllowAnonymous]
     [ProducesResponseType<Pagination<CountryDto>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCountries([FromQuery] C.Criteria criteria, CancellationToken cancellationToken)
@@ -42,6 +45,7 @@ public class CountryController(IMediator mediator, IMapper mapper) : ControllerB
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The country.</returns>
     [HttpGet("{id}")]
+    [Description("Consultar un país por id")]
     [AllowAnonymous]
     [ProducesResponseType<CountryDto>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCountryById(Guid id, CancellationToken cancellationToken)
@@ -61,6 +65,7 @@ public class CountryController(IMediator mediator, IMapper mapper) : ControllerB
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The country was created.</returns>
     [HttpPost]
+    [Description("Crear un país")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateCountry([FromBody] CreateCountryDto data, CancellationToken cancellationToken)
     {
@@ -80,6 +85,7 @@ public class CountryController(IMediator mediator, IMapper mapper) : ControllerB
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The country was updated.</returns>
     [HttpPut("{id}")]
+    [Description("Actualizar un país")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateCountry(Guid id, [FromBody] UpdateCountryDto data, CancellationToken cancellationToken)
     {
@@ -100,6 +106,7 @@ public class CountryController(IMediator mediator, IMapper mapper) : ControllerB
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The country was deleted.</returns>
     [HttpDelete("{id}")]
+    [Description("Eliminar un país")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteCountry(Guid id, CancellationToken cancellationToken)
     {

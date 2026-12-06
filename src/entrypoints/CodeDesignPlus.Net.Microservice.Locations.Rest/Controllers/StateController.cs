@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Authorization;
 using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.State.DataTransferObjects;
@@ -14,6 +15,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 /// <param name="mapper">Mapper instance for mapping between DTOs and commands/queries.</param>
 [Route("api/[controller]")]
 [ApiController]
+[Description("Departamentos")]
 public class StateController(IMediator mediator, IMapper mapper) : ControllerBase
 {
     /// <summary>
@@ -26,6 +28,7 @@ public class StateController(IMediator mediator, IMapper mapper) : ControllerBas
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A page of states.</returns>
     [HttpGet]
+    [Description("Consultar los departamentos")]
     [AllowAnonymous]
     [ProducesResponseType<Pagination<StateDto>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetStates([FromQuery] C.Criteria criteria, CancellationToken cancellationToken)
@@ -42,6 +45,7 @@ public class StateController(IMediator mediator, IMapper mapper) : ControllerBas
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The state.</returns>
     [HttpGet("{id}")]
+    [Description("Consultar un departamento por id")]
     [AllowAnonymous]
     [ProducesResponseType<StateDto>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetStateById(Guid id, CancellationToken cancellationToken)
@@ -61,6 +65,7 @@ public class StateController(IMediator mediator, IMapper mapper) : ControllerBas
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The state was created.</returns>
     [HttpPost]
+    [Description("Crear un departamento")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateState([FromBody] CreateStateDto data, CancellationToken cancellationToken)
     {
@@ -80,6 +85,7 @@ public class StateController(IMediator mediator, IMapper mapper) : ControllerBas
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The state was updated.</returns>
     [HttpPut("{id}")]
+    [Description("Actualizar un departamento")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateState(Guid id, [FromBody] UpdateStateDto data, CancellationToken cancellationToken)
     {
@@ -100,6 +106,7 @@ public class StateController(IMediator mediator, IMapper mapper) : ControllerBas
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The state was deleted.</returns>
     [HttpDelete("{id}")]
+    [Description("Eliminar un departamento")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteState(Guid id, CancellationToken cancellationToken)
     {

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Authorization;
 using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.City.DataTransferObjects;
@@ -14,6 +15,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 /// <param name="mapper">Mapper instance for mapping between DTOs and commands/queries.</param>
 [Route("api/[controller]")]
 [ApiController]
+[Description("Ciudades")]
 public class CityController(IMediator mediator, IMapper mapper) : ControllerBase
 {
     /// <summary>
@@ -26,6 +28,7 @@ public class CityController(IMediator mediator, IMapper mapper) : ControllerBase
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A page of cities.</returns>
     [HttpGet]
+    [Description("Consultar las ciudades")]
     [AllowAnonymous]
     [ProducesResponseType<Pagination<CityDto>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCities([FromQuery] C.Criteria criteria, CancellationToken cancellationToken)
@@ -42,6 +45,7 @@ public class CityController(IMediator mediator, IMapper mapper) : ControllerBase
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The city.</returns>
     [HttpGet("{id}")]
+    [Description("Consultar una ciudad por id")]
     [AllowAnonymous]
     [ProducesResponseType<CityDto>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCityById(Guid id, CancellationToken cancellationToken)
@@ -61,6 +65,7 @@ public class CityController(IMediator mediator, IMapper mapper) : ControllerBase
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The city was created.</returns>
     [HttpPost]
+    [Description("Crear una ciudad")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateCity([FromBody] CreateCityDto data, CancellationToken cancellationToken)
     {
@@ -80,6 +85,7 @@ public class CityController(IMediator mediator, IMapper mapper) : ControllerBase
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The city was updated.</returns>
     [HttpPut("{id}")]
+    [Description("Actualizar una ciudad")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateCity(Guid id, [FromBody] UpdateCityDto data, CancellationToken cancellationToken)
     {
@@ -100,6 +106,7 @@ public class CityController(IMediator mediator, IMapper mapper) : ControllerBase
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The city was deleted.</returns>
     [HttpDelete("{id}")]
+    [Description("Eliminar una ciudad")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteCity(Guid id, CancellationToken cancellationToken)
     {

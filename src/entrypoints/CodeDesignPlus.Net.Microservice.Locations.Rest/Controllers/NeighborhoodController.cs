@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Authorization;
 using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.Neighborhood.DataTransferObjects;
@@ -14,6 +15,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 /// <param name="mapper">Mapper instance for mapping between DTOs and commands/queries.</param>
 [Route("api/[controller]")]
 [ApiController]
+[Description("Barrios")]
 public class NeighborhoodController(IMediator mediator, IMapper mapper) : ControllerBase
 {
     /// <summary>
@@ -26,6 +28,7 @@ public class NeighborhoodController(IMediator mediator, IMapper mapper) : Contro
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A page of neighborhoods.</returns>
     [HttpGet]
+    [Description("Consultar los barrios")]
     [AllowAnonymous]
     [ProducesResponseType<Pagination<NeighborhoodDto>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetNeighborhoods([FromQuery] C.Criteria criteria, CancellationToken cancellationToken)
@@ -42,6 +45,7 @@ public class NeighborhoodController(IMediator mediator, IMapper mapper) : Contro
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The neighborhood.</returns>
     [HttpGet("{id}")]
+    [Description("Consultar un barrio por id")]
     [AllowAnonymous]
     [ProducesResponseType<NeighborhoodDto>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetNeighborhoodById(Guid id, CancellationToken cancellationToken)
@@ -61,6 +65,7 @@ public class NeighborhoodController(IMediator mediator, IMapper mapper) : Contro
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The neighborhood was created.</returns>
     [HttpPost]
+    [Description("Crear un barrio")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateNeighborhood([FromBody] CreateNeighborhoodDto data, CancellationToken cancellationToken)
     {
@@ -80,6 +85,7 @@ public class NeighborhoodController(IMediator mediator, IMapper mapper) : Contro
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The neighborhood was updated.</returns>
     [HttpPut("{id}")]
+    [Description("Actualizar un barrio")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateNeighborhood(Guid id, [FromBody] UpdateNeighborhoodDto data, CancellationToken cancellationToken)
     {
@@ -97,6 +103,7 @@ public class NeighborhoodController(IMediator mediator, IMapper mapper) : Contro
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The neighborhood was deleted.</returns>
     [HttpDelete("{id}")]
+    [Description("Eliminar un barrio")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteNeighborhood(Guid id, CancellationToken cancellationToken)
     {

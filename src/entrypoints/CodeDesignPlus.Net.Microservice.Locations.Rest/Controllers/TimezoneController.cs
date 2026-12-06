@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Authorization;
 using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.Timezone.DataTransferObjects;
@@ -14,6 +15,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 /// <param name="mapper">Mapper instance for mapping between DTOs and commands/queries.</param>
 [Route("api/[controller]")]
 [ApiController]
+[Description("Zonas horarias")]
 public class TimezoneController(IMediator mediator, IMapper mapper) : ControllerBase
 {
     /// <summary>
@@ -26,6 +28,7 @@ public class TimezoneController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A page of time zones.</returns>
     [HttpGet]
+    [Description("Consultar las zonas horarias")]
     [AllowAnonymous]
     [ProducesResponseType<Pagination<TimezoneDto>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetTimezones([FromQuery] C.Criteria criteria, CancellationToken cancellationToken)
@@ -42,6 +45,7 @@ public class TimezoneController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The time zone.</returns>
     [HttpGet("{id}")]
+    [Description("Consultar una zona horaria por id")]
     [AllowAnonymous]
     [ProducesResponseType<TimezoneDto>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetTimezoneById(Guid id, CancellationToken cancellationToken)
@@ -61,6 +65,7 @@ public class TimezoneController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The time zone was created.</returns>
     [HttpPost]
+    [Description("Crear una zona horaria")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateTimezone([FromBody] CreateTimezoneDto data, CancellationToken cancellationToken)
     {
@@ -77,6 +82,7 @@ public class TimezoneController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The time zone was updated.</returns>
     [HttpPut("{id}")]
+    [Description("Actualizar una zona horaria")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateTimezone(Guid id, [FromBody] UpdateTimezoneDto data, CancellationToken cancellationToken)
     {
@@ -97,6 +103,7 @@ public class TimezoneController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The time zone was deleted.</returns>
     [HttpDelete("{id}")]
+    [Description("Eliminar una zona horaria")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteTimezone(Guid id, CancellationToken cancellationToken)
     {

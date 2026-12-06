@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Authorization;
 using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.Locality.DataTransferObjects;
@@ -14,6 +15,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 /// <param name="mapper">Mapper instance for mapping between DTOs and commands/queries.</param>
 [Route("api/[controller]")]
 [ApiController]
+[Description("Localidades")]
 public class LocalityController(IMediator mediator, IMapper mapper) : ControllerBase
 {
     /// <summary>
@@ -26,6 +28,7 @@ public class LocalityController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A page of localities.</returns>
     [HttpGet]
+    [Description("Consultar las localidades")]
     [AllowAnonymous]
     [ProducesResponseType<Pagination<LocalityDto>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetLocalities([FromQuery] C.Criteria criteria, CancellationToken cancellationToken)
@@ -42,6 +45,7 @@ public class LocalityController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The locality.</returns>
     [HttpGet("{id}")]
+    [Description("Consultar una localidad por id")]
     [AllowAnonymous]
     [ProducesResponseType<LocalityDto>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetLocalityById(Guid id, CancellationToken cancellationToken)
@@ -61,6 +65,7 @@ public class LocalityController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The locality was created.</returns>
     [HttpPost]
+    [Description("Crear una localidad")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateLocality([FromBody] CreateLocalityDto data, CancellationToken cancellationToken)
     {
@@ -80,6 +85,7 @@ public class LocalityController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The locality was updated.</returns>
     [HttpPut("{id}")]
+    [Description("Actualizar una localidad")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateLocality(Guid id, [FromBody] UpdateLocalityDto data, CancellationToken cancellationToken)
     {
@@ -100,6 +106,7 @@ public class LocalityController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The locality was deleted.</returns>
     [HttpDelete("{id}")]
+    [Description("Eliminar una localidad")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteLocality(Guid id, CancellationToken cancellationToken)
     {

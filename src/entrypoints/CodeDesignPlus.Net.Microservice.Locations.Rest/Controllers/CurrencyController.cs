@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using CodeDesignPlus.Net.Microservice.Locations.Application.Currency.Queries.GetAllCurrencies;
 using Microsoft.AspNetCore.Authorization;
 using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
@@ -15,6 +16,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 /// <param name="mapper">Mapper instance for mapping between DTOs and commands/queries.</param>
 [Route("api/[controller]")]
 [ApiController]
+[Description("Monedas")]
 public class CurrencyController(IMediator mediator, IMapper mapper) : ControllerBase
 {
     /// <summary>
@@ -27,6 +29,7 @@ public class CurrencyController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A page of currencies.</returns>
     [HttpGet]
+    [Description("Consultar las monedas")]
     [AllowAnonymous]
     [ProducesResponseType<Pagination<CurrencyDto>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCurrencies([FromQuery] C.Criteria criteria, CancellationToken cancellationToken)
@@ -43,6 +46,7 @@ public class CurrencyController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The currency.</returns>
     [HttpGet("{id}")]
+    [Description("Consultar una moneda por id")]
     [AllowAnonymous]
     [ProducesResponseType<CurrencyDto>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCurrencyById(Guid id, CancellationToken cancellationToken)
@@ -62,6 +66,7 @@ public class CurrencyController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The currency was created.</returns>
     [HttpPost]
+    [Description("Crear una moneda")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateCurrency([FromBody] CreateCurrencyDto data, CancellationToken cancellationToken)
     {
@@ -78,6 +83,7 @@ public class CurrencyController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The currency was updated.</returns>
     [HttpPut("{id}")]
+    [Description("Actualizar una moneda")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateCurrency(Guid id, [FromBody] UpdateCurrencyDto data, CancellationToken cancellationToken)
     {
@@ -98,6 +104,7 @@ public class CurrencyController(IMediator mediator, IMapper mapper) : Controller
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The currency was deleted.</returns>
     [HttpDelete("{id}")]
+    [Description("Eliminar una moneda")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteCurrency(Guid id, CancellationToken cancellationToken)
     {
