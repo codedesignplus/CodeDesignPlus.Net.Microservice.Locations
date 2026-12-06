@@ -35,7 +35,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Application.Test.Currency.Co
             var cancellationToken = CancellationToken.None;
 
             // Act & Assert
-            var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, cancellationToken));
+            var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, cancellationToken));
 
             Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
             Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
@@ -54,7 +54,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Application.Test.Currency.Co
                 .ReturnsAsync((CurrencyAggregate)null!);
 
             // Act & Assert
-            var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, cancellationToken));
+            var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, cancellationToken));
 
             Assert.Equal(Errors.CurrencyNotFound.GetMessage(), exception.Message);
             Assert.Equal(Errors.CurrencyNotFound.GetCode(), exception.Code);

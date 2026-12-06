@@ -1,5 +1,4 @@
-using System.Text.Json;
-using JsonSerializer = System.Text.Json.JsonSerializer;
+using JsonSerializer = CodeDesignPlus.Net.Serializers.JsonSerializer;
 using CodeDesignPlus.Net.Microservice.Locations.Infrastructure.Seeds;
 
 namespace CodeDesignPlus.Net.Microservice.Locations.Infrastructure.Test.Seeds;
@@ -25,7 +24,8 @@ public class SeedDataTest
         var assembly = typeof(LocationSeedService).Assembly;
         var name = assembly.GetManifestResourceNames().Single(n => n.EndsWith(file));
         using var stream = assembly.GetManifestResourceStream(name)!;
-        return JsonSerializer.Deserialize<List<T>>(stream, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+        using var reader = new StreamReader(stream);
+        return JsonSerializer.Deserialize<List<T>>(reader.ReadToEnd());
     }
 
     private static readonly List<CurrencySeed> Currencies = Load<CurrencySeed>("seed-currencies.json");

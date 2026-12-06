@@ -28,7 +28,7 @@ public class FindCityByIdQueryHandlerTest
         FindCityByIdQuery request = null!;
 
         // Act & Assert
-        await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public class FindCityByIdQueryHandlerTest
         repositoryMock.Setup(x => x.FindAsync<CityAggregate>(request.Id, It.IsAny<CancellationToken>())).ReturnsAsync((CityAggregate)null!);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.CityNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.CityNotFound.GetCode(), exception.Code);

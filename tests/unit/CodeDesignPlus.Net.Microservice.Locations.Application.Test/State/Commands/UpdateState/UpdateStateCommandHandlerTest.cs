@@ -33,7 +33,7 @@ public class UpdateStateCommandHandlerTest
         UpdateStateCommand request = null!;
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
         Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
@@ -49,7 +49,7 @@ public class UpdateStateCommandHandlerTest
         repositoryMock.Setup(r => r.FindAsync<StateAggregate>(request.Id, It.IsAny<CancellationToken>())).ReturnsAsync((StateAggregate)null!);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.StateNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.StateNotFound.GetCode(), exception.Code);
@@ -66,7 +66,7 @@ public class UpdateStateCommandHandlerTest
         repositoryMock.Setup(r => r.ExistsAsync<CountryAggregate>(request.IdCountry, It.IsAny<CancellationToken>())).ReturnsAsync(false);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.CountryNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.CountryNotFound.GetCode(), exception.Code);

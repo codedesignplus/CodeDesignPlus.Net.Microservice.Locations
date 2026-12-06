@@ -7,9 +7,9 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Application.Region.Queries.G
 /// (una página, un filtro, un límite) se servía a todas las demás durante una hora, y una región nueva no aparecía
 /// (plan 037 de pendings). Son seis registros: consultar Mongo cuesta menos que mantener bien esa caché.
 /// </summary>
-public class GetAllRegionsQueryHandler(IRegionRepository repository, IMapper mapper) : IRequestHandler<GetAllRegionsQuery, Pagination<RegionDto>>
+public class GetAllRegionsQueryHandler(IRegionRepository repository, IMapper mapper) : IQueryHandler<GetAllRegionsQuery, Pagination<RegionDto>>
 {
-    public async Task<Pagination<RegionDto>> Handle(GetAllRegionsQuery request, CancellationToken cancellationToken)
+    public async ValueTask<Pagination<RegionDto>> Handle(GetAllRegionsQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 

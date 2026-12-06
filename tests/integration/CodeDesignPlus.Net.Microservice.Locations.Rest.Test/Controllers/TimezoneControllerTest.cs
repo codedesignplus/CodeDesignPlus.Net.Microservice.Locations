@@ -3,17 +3,11 @@ using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.Timezone.DataTransferObjects;
 using CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Helpers;
 using Microsoft.VisualStudio.TestPlatform.TestHost;
-using NodaTime.Serialization.SystemTextJson;
 
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Controllers;
 
 public class TimezoneControllerTest : ServerBase<Program>, IClassFixture<Server<Program>>
 {
-    private readonly System.Text.Json.JsonSerializerOptions options = new System.Text.Json.JsonSerializerOptions()
-    {
-        PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase,
-    }.ConfigureForNodaTime(DateTimeZoneProviders.Tzdb);
-
     private readonly FakeData fakeData = new();
 
     public TimezoneControllerTest(Server<Program> server) : base(server)
@@ -28,6 +22,11 @@ public class TimezoneControllerTest : ServerBase<Program>, IClassFixture<Server<
             x.Add("RabbitMQ:UserName", "guest");
             x.Add("RabbitMQ:Password", "guest");
             x.Add("Security:ValidAudiences:0", Guid.NewGuid().ToString());
+            x.Add("Security:ValidIssuer", "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0");
+            x.Add("ServiceBus:Enable", "false");
+            x.Add("RabbitMQ:Enable", "true");
+            // The compose stack does not wait for RabbitMQ to accept connections; give the first connection up to 50 s.
+            x.Add("RabbitMQ:RetryInterval", "5000");
         };
     }
 
@@ -43,7 +42,7 @@ public class TimezoneControllerTest : ServerBase<Program>, IClassFixture<Server<
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var timezones = System.Text.Json.JsonSerializer.Deserialize<Pagination<TimezoneDto>>(json, Utils.Options);
+        var timezones = JsonSerializer.Deserialize<Pagination<TimezoneDto>>(json);
 
         Assert.NotNull(timezones);
         Assert.NotEmpty(timezones.Data);
@@ -62,7 +61,7 @@ public class TimezoneControllerTest : ServerBase<Program>, IClassFixture<Server<
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var timezone = System.Text.Json.JsonSerializer.Deserialize<TimezoneDto>(json, Utils.Options);
+        var timezone = JsonSerializer.Deserialize<TimezoneDto>(json);
 
         Assert.NotNull(timezone);
         Assert.Equal(data.Id, timezone.Id);
@@ -74,7 +73,7 @@ public class TimezoneControllerTest : ServerBase<Program>, IClassFixture<Server<
     {
         var data = fakeData.CreateTimezone;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -96,7 +95,7 @@ public class TimezoneControllerTest : ServerBase<Program>, IClassFixture<Server<
 
         var data = fakeData.UpdateTimezone;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -127,7 +126,7 @@ public class TimezoneControllerTest : ServerBase<Program>, IClassFixture<Server<
     {
         var data = fakeData.CreateTimezone;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -142,7 +141,7 @@ public class TimezoneControllerTest : ServerBase<Program>, IClassFixture<Server<
 
         var json = await response.Content.ReadAsStringAsync();
 
-        return System.Text.Json.JsonSerializer.Deserialize<TimezoneDto>(json, Utils.Options)!;
+        return JsonSerializer.Deserialize<TimezoneDto>(json);
     }
 
     private async Task<HttpResponseMessage> RequestAsync(string uri, HttpContent? content, HttpMethod method)

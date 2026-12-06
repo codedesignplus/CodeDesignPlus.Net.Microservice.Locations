@@ -4,9 +4,9 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Application.Region.Commands.
 /// Borra una región. No existía: la pantalla mostraba la papelera y el API respondía 405 (plan 044 de pendings).
 /// Los países guardan la región por nombre, así que no se borra si algún país la usa (plan 043).
 /// </summary>
-public class DeleteRegionCommandHandler(IRegionRepository repository, IUserContext user, ICountryRepository countries, ICacheManager cache) : IRequestHandler<DeleteRegionCommand>
+public class DeleteRegionCommandHandler(IRegionRepository repository, IUserContext user, ICountryRepository countries, ICacheManager cache) : ICommandHandler<DeleteRegionCommand>
 {
-    public async Task Handle(DeleteRegionCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(DeleteRegionCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -21,5 +21,7 @@ public class DeleteRegionCommandHandler(IRegionRepository repository, IUserConte
         await repository.DeleteAsync<RegionAggregate>(aggregate.Id, cancellationToken);
 
         await cache.RemoveAsync(CacheKeys.ById(aggregate.Id));
+
+        return Unit.Value;
     }
 }

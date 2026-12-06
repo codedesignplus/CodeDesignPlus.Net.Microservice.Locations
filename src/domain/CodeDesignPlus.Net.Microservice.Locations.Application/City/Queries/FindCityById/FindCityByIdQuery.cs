@@ -1,6 +1,6 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.City.Queries.FindCityById;
 
-public record FindCityByIdQuery(Guid Id) : IRequest<CityDto>;
+public record FindCityByIdQuery(Guid Id) : IQuery<CityDto>;
 
 public class Validator : AbstractValidator<FindCityByIdQuery>
 {

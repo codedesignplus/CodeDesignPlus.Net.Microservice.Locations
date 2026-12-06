@@ -33,7 +33,7 @@ public class DeleteLocalityCommandHandlerTest
         DeleteLocalityCommand request = null!;
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
         Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
@@ -50,7 +50,7 @@ public class DeleteLocalityCommandHandlerTest
             .ReturnsAsync((LocalityAggregate)null!);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.LocalityNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.LocalityNotFound.GetCode(), exception.Code);

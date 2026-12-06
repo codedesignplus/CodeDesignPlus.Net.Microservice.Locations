@@ -3,17 +3,11 @@ using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.Neighborhood.DataTransferObjects;
 using CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Helpers;
 using Microsoft.VisualStudio.TestPlatform.TestHost;
-using NodaTime.Serialization.SystemTextJson;
 
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Controllers;
 
 public class NeighborhoodControllerTest : ServerBase<Program>, IClassFixture<Server<Program>>
 {
-    private readonly System.Text.Json.JsonSerializerOptions options = new System.Text.Json.JsonSerializerOptions()
-    {
-        PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase,
-    }.ConfigureForNodaTime(DateTimeZoneProviders.Tzdb);
-
     private readonly FakeData fakeData = new();
 
     public NeighborhoodControllerTest(Server<Program> server) : base(server)
@@ -28,6 +22,11 @@ public class NeighborhoodControllerTest : ServerBase<Program>, IClassFixture<Ser
             x.Add("RabbitMQ:UserName", "guest");
             x.Add("RabbitMQ:Password", "guest");
             x.Add("Security:ValidAudiences:0", Guid.NewGuid().ToString());
+            x.Add("Security:ValidIssuer", "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0");
+            x.Add("ServiceBus:Enable", "false");
+            x.Add("RabbitMQ:Enable", "true");
+            // The compose stack does not wait for RabbitMQ to accept connections; give the first connection up to 50 s.
+            x.Add("RabbitMQ:RetryInterval", "5000");
         };
     }
 
@@ -43,7 +42,7 @@ public class NeighborhoodControllerTest : ServerBase<Program>, IClassFixture<Ser
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var neighborhoods = System.Text.Json.JsonSerializer.Deserialize<Pagination<NeighborhoodDto>>(json, Utils.Options);
+        var neighborhoods = JsonSerializer.Deserialize<Pagination<NeighborhoodDto>>(json);
 
         Assert.NotNull(neighborhoods);
         Assert.NotEmpty(neighborhoods.Data);
@@ -62,7 +61,7 @@ public class NeighborhoodControllerTest : ServerBase<Program>, IClassFixture<Ser
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var neighborhood = System.Text.Json.JsonSerializer.Deserialize<NeighborhoodDto>(json, Utils.Options);
+        var neighborhood = JsonSerializer.Deserialize<NeighborhoodDto>(json);
 
         Assert.NotNull(neighborhood);
         Assert.Equal(fakeData.CreateNeighborhood.Id, neighborhood.Id);
@@ -77,7 +76,7 @@ public class NeighborhoodControllerTest : ServerBase<Program>, IClassFixture<Ser
 
         var data = fakeData.CreateNeighborhood;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -101,7 +100,7 @@ public class NeighborhoodControllerTest : ServerBase<Program>, IClassFixture<Ser
 
         var data = fakeData.UpdateNeighborhood;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 

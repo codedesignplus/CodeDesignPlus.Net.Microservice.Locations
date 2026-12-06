@@ -27,7 +27,7 @@ public class GetCountryByIdQueryHandlerTest
         GetCountryByIdQuery request = null!;
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
         Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
@@ -79,7 +79,7 @@ public class GetCountryByIdQueryHandlerTest
         repositoryMock.Setup(x => x.FindAsync<CountryAggregate>(request.Id, It.IsAny<CancellationToken>())).ReturnsAsync((CountryAggregate)null!);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.CountryNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.CountryNotFound.GetCode(), exception.Code);

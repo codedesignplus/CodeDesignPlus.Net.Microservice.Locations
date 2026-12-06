@@ -28,7 +28,7 @@ public class FindTimezoneByIdQueryHandlerTest
         FindTimezoneByIdQuery request = null!;
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
         Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
@@ -80,7 +80,7 @@ public class FindTimezoneByIdQueryHandlerTest
         repositoryMock.Setup(x => x.FindAsync<TimezoneAggregate>(request.Id, It.IsAny<CancellationToken>())).ReturnsAsync((TimezoneAggregate)null!);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.TimezoneNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.TimezoneNotFound.GetCode(), exception.Code);

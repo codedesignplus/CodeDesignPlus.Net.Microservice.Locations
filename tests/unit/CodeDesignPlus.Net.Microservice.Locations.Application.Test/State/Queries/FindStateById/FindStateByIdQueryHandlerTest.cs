@@ -29,7 +29,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Application.Test.State.Queri
             FindStateByIdQuery request = null!;
 
             // Act & Assert
-            var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+            var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
             Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
             Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
@@ -81,7 +81,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Application.Test.State.Queri
             repositoryMock.Setup(x => x.FindAsync<StateAggregate>(request.Id, It.IsAny<CancellationToken>())).ReturnsAsync((StateAggregate)null!);
 
             // Act & Assert
-            var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+            var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
             Assert.Equal(Errors.StateNotFound.GetMessage(), exception.Message);
             Assert.Equal(Errors.StateNotFound.GetCode(), exception.Code);

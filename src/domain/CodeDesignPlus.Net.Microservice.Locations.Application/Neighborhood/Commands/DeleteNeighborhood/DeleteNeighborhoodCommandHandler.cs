@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Neighborhood.Commands.DeleteNeighborhood;
 
-public class DeleteNeighborhoodCommandHandler(INeighborhoodRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : IRequestHandler<DeleteNeighborhoodCommand>
+public class DeleteNeighborhoodCommandHandler(INeighborhoodRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : ICommandHandler<DeleteNeighborhoodCommand>
 {
-    public async Task Handle(DeleteNeighborhoodCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(DeleteNeighborhoodCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -17,5 +17,7 @@ public class DeleteNeighborhoodCommandHandler(INeighborhoodRepository repository
         await cache.RemoveAsync(CacheKeys.ById(aggregate.Id));
 
         await pubsub.PublishAsync(aggregate.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

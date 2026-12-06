@@ -35,7 +35,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Application.Test.City.Comman
             var cancellationToken = CancellationToken.None;
 
             // Act & Assert
-            await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, cancellationToken));
+            await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, cancellationToken));
         }
 
         [Fact]
@@ -49,7 +49,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Application.Test.City.Comman
                 .ReturnsAsync((CityAggregate)null!);
 
             // Act & Assert
-            await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, cancellationToken));
+            await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, cancellationToken));
         }
 
         [Fact]

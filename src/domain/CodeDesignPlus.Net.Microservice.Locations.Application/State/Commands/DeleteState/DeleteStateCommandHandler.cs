@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.State.Commands.DeleteState;
 
-public class DeleteStateCommandHandler(IStateRepository repository, IUserContext user, IPubSub pubsub, ICityRepository cities, ICacheManager cache) : IRequestHandler<DeleteStateCommand>
+public class DeleteStateCommandHandler(IStateRepository repository, IUserContext user, IPubSub pubsub, ICityRepository cities, ICacheManager cache) : ICommandHandler<DeleteStateCommand>
 {
-    public async Task Handle(DeleteStateCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(DeleteStateCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -20,5 +20,7 @@ public class DeleteStateCommandHandler(IStateRepository repository, IUserContext
         await cache.RemoveAsync(CacheKeys.ById(aggregate.Id));
 
         await pubsub.PublishAsync(aggregate.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

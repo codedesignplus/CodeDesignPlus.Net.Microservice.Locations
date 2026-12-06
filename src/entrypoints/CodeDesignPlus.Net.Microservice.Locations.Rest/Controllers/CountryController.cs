@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Authorization;
 using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.Country.DataTransferObjects;
@@ -5,21 +6,29 @@ using CodeDesignPlus.Net.Microservice.Locations.Application.Country.DataTransfer
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 
 /// <summary>
-/// Service for managing the Countries.
+/// Countries: the catalog of countries, with their ISO 3166-1 codes, dialing prefix, official currency and main time zone. It is the top of the location hierarchy: country, state, city, locality and neighborhood.
 /// </summary>
+/// <remarks>
+/// Reading the catalog needs no token; changing it needs one.
+/// </remarks>
 /// <param name="mediator">Mediator instance for sending commands and queries.</param>
 /// <param name="mapper">Mapper instance for mapping between DTOs and commands/queries.</param>
 [Route("api/[controller]")]
 [ApiController]
+[Description("Países")]
 public class CountryController(IMediator mediator, IMapper mapper) : ControllerBase
 {
     /// <summary>
-    /// Get all Countries.
+    /// Lists the countries
     /// </summary>
-    /// <param name="criteria">Criteria for filtering and sorting the Countries.</param>
+    /// <remarks>
+    /// Filter, sort and page with the query parameters. For example, the active countries by name: <c>filters=IsActive=true&amp;orderBy=Name</c>.
+    /// </remarks>
+    /// <param name="criteria">Filters, order and paging.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>Collection of Countries.</returns>
+    /// <returns>A page of countries.</returns>
     [HttpGet]
+    [Description("Consultar los países")]
     [AllowAnonymous]
     [ProducesResponseType<Pagination<CountryDto>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCountries([FromQuery] C.Criteria criteria, CancellationToken cancellationToken)
@@ -30,12 +39,13 @@ public class CountryController(IMediator mediator, IMapper mapper) : ControllerB
     }
 
     /// <summary>
-    /// Get a Country by its ID.
+    /// Gets a country
     /// </summary>
-    /// <param name="id">The unique identifier of the Country.</param>
+    /// <param name="id">The identifier of the country.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>The Country.</returns>
+    /// <returns>The country.</returns>
     [HttpGet("{id}")]
+    [Description("Consultar un país por id")]
     [AllowAnonymous]
     [ProducesResponseType<CountryDto>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCountryById(Guid id, CancellationToken cancellationToken)
@@ -46,27 +56,37 @@ public class CountryController(IMediator mediator, IMapper mapper) : ControllerB
     }
 
     /// <summary>
-    /// Create a new Country.
+    /// Creates a country
     /// </summary>
-    /// <param name="data">Data for creating the Country.</param>
+    /// <remarks>
+    /// The official currency must exist. The client generates the identifier, so the request can be sent again safely after a network failure: a second request with the same identifier changes nothing.
+    /// </remarks>
+    /// <param name="data">The country.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The country was created.</returns>
     [HttpPost]
+    [Description("Crear un país")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateCountry([FromBody] CreateCountryDto data, CancellationToken cancellationToken)
-    { 
+    {
         await mediator.Send(mapper.Map<CreateCountryCommand>(data), cancellationToken);
 
         return NoContent();
     }
 
     /// <summary>
-    /// Update an existing Country.
+    /// Updates a country
     /// </summary>
-    /// <param name="id">The unique identifier of the Country.</param>
-    /// <param name="data">Data for updating the Country.</param>
+    /// <remarks>
+    /// The official currency must exist.
+    /// </remarks>
+    /// <param name="id">The identifier of the country.</param>
+    /// <param name="data">The new data of the country.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The country was updated.</returns>
     [HttpPut("{id}")]
+    [Description("Actualizar un país")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateCountry(Guid id, [FromBody] UpdateCountryDto data, CancellationToken cancellationToken)
     {
         data.Id = id;
@@ -77,12 +97,17 @@ public class CountryController(IMediator mediator, IMapper mapper) : ControllerB
     }
 
     /// <summary>
-    /// Delete a Country by its ID.
+    /// Deletes a country
     /// </summary>
-    /// <param name="id">The unique identifier of the Country.</param>
+    /// <remarks>
+    /// A country that has states cannot be deleted.
+    /// </remarks>
+    /// <param name="id">The identifier of the country.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The country was deleted.</returns>
     [HttpDelete("{id}")]
+    [Description("Eliminar un país")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteCountry(Guid id, CancellationToken cancellationToken)
     {
         await mediator.Send(new DeleteCountryCommand(id), cancellationToken);

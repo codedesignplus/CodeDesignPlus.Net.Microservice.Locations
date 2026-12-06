@@ -23,7 +23,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Application.Test.Country.Com
         [Fact]
         public async Task Handle_RequestIsNull_ThrowsCodeDesignPlusException()
         {
-            var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(null!, CancellationToken.None));
+            var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(null!, CancellationToken.None));
 
             Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
             Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
@@ -50,7 +50,7 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Application.Test.Country.Com
             repositoryMock.Setup(x => x.ExistsAsync<CountryAggregate>(command.Id, It.IsAny<CancellationToken>())).ReturnsAsync(false);
             repositoryMock.Setup(x => x.ExistsAsync<CurrencyAggregate>(command.IdCurrency, It.IsAny<CancellationToken>())).ReturnsAsync(false);
 
-            var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(command, CancellationToken.None));
+            var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(command, CancellationToken.None));
 
             Assert.Equal(Errors.CurrencyNotFound.GetMessage(), exception.Message);
             Assert.Equal(Errors.CurrencyNotFound.GetCode(), exception.Code);

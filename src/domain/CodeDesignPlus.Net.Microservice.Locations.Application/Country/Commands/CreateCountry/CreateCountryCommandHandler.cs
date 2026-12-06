@@ -1,14 +1,14 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Country.Commands.CreateCountry;
 
-public class CreateCountryCommandHandler(ICountryRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : IRequestHandler<CreateCountryCommand>
+public class CreateCountryCommandHandler(ICountryRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : ICommandHandler<CreateCountryCommand>
 {
-    public async Task Handle(CreateCountryCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(CreateCountryCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
         // Ya guardado por un envío anterior del mismo formulario: el reintento termina bien sin repetir nada (pendings/589).
         if (await repository.ExistsAsync<CountryAggregate>(request.Id, cancellationToken))
-            return;
+            return Unit.Value;
 
         var existCurrency = await repository.ExistsAsync<CurrencyAggregate>(request.IdCurrency,  cancellationToken);
 
@@ -18,11 +18,13 @@ public class CreateCountryCommandHandler(ICountryRepository repository, IUserCon
 
         // Dos envíos que llegan a la vez pasan los dos la comprobación de arriba; el segundo choca contra el id y no publica.
         if (!await repository.CreateIfAbsentAsync(country, cancellationToken))
-            return;
+            return Unit.Value;
 
         await cache.RemoveAsync(CacheKeys.CountryById(country.Id));
 
 
         await pubsub.PublishAsync(country.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

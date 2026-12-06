@@ -28,7 +28,7 @@ public class CreateNeighborhoodCommandHandlerTest
     [Fact]
     public async Task Handle_RequestIsNull_ThrowsCodeDesignPlusException()
     {
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(null!, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(null!, CancellationToken.None));
 
         Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
         Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
@@ -55,7 +55,7 @@ public class CreateNeighborhoodCommandHandlerTest
         repositoryMock.Setup(r => r.ExistsAsync<NeighborhoodAggregate>(command.Id, It.IsAny<CancellationToken>())).ReturnsAsync(false);
         repositoryMock.Setup(r => r.ExistsAsync<LocalityAggregate>(command.IdLocality, It.IsAny<CancellationToken>())).ReturnsAsync(false);
 
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(command, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(command, CancellationToken.None));
 
         Assert.Equal(Errors.LocalityNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.LocalityNotFound.GetCode(), exception.Code);

@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Timezone.Commands.DeleteTimezone;
 
-public class DeleteTimezoneCommandHandler(ITimezoneRepository repository, IUserContext user, IPubSub pubsub, ICountryRepository countries, ICityRepository cities, ICacheManager cache) : IRequestHandler<DeleteTimezoneCommand>
+public class DeleteTimezoneCommandHandler(ITimezoneRepository repository, IUserContext user, IPubSub pubsub, ICountryRepository countries, ICityRepository cities, ICacheManager cache) : ICommandHandler<DeleteTimezoneCommand>
 {
-    public async Task Handle(DeleteTimezoneCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(DeleteTimezoneCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -22,5 +22,7 @@ public class DeleteTimezoneCommandHandler(ITimezoneRepository repository, IUserC
         await cache.RemoveAsync(CacheKeys.ById(aggregate.Id));
 
         await pubsub.PublishAsync(aggregate.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

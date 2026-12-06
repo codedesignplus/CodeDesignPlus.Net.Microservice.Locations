@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Currency.Commands.DeleteCurrency;
 
-public class DeleteCurrencyCommandHandler(ICurrencyRepository repository, IUserContext user, IPubSub pubsub, ICountryRepository countries, ICacheManager cache) : IRequestHandler<DeleteCurrencyCommand>
+public class DeleteCurrencyCommandHandler(ICurrencyRepository repository, IUserContext user, IPubSub pubsub, ICountryRepository countries, ICacheManager cache) : ICommandHandler<DeleteCurrencyCommand>
 {
-    public async Task Handle(DeleteCurrencyCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(DeleteCurrencyCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -21,5 +21,7 @@ public class DeleteCurrencyCommandHandler(ICurrencyRepository repository, IUserC
 
 
         await pubsub.PublishAsync(aggregate.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

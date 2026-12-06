@@ -1,6 +1,6 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Locality.Queries.FindLocalityById;
 
-public record FindLocalityByIdQuery(Guid Id) : IRequest<LocalityDto>;
+public record FindLocalityByIdQuery(Guid Id) : IQuery<LocalityDto>;
 
 public class Validator : AbstractValidator<FindLocalityByIdQuery>
 {

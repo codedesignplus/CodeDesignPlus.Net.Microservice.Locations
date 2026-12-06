@@ -3,7 +3,6 @@ using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.State.DataTransferObjects;
 using CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Helpers;
 using Microsoft.VisualStudio.TestPlatform.TestHost;
-using NodaTime.Serialization.SystemTextJson;
 
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Controllers;
 
@@ -23,6 +22,11 @@ public class StateControllerTest : ServerBase<Program>, IClassFixture<Server<Pro
             x.Add("RabbitMQ:UserName", "guest");
             x.Add("RabbitMQ:Password", "guest");
             x.Add("Security:ValidAudiences:0", Guid.NewGuid().ToString());
+            x.Add("Security:ValidIssuer", "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0");
+            x.Add("ServiceBus:Enable", "false");
+            x.Add("RabbitMQ:Enable", "true");
+            // The compose stack does not wait for RabbitMQ to accept connections; give the first connection up to 50 s.
+            x.Add("RabbitMQ:RetryInterval", "5000");
         };
     }
 
@@ -38,7 +42,7 @@ public class StateControllerTest : ServerBase<Program>, IClassFixture<Server<Pro
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var states = System.Text.Json.JsonSerializer.Deserialize<Pagination<StateDto>>(json, Utils.Options);
+        var states = JsonSerializer.Deserialize<Pagination<StateDto>>(json);
 
         Assert.NotNull(states);
         Assert.NotEmpty(states.Data);
@@ -57,7 +61,7 @@ public class StateControllerTest : ServerBase<Program>, IClassFixture<Server<Pro
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var state = System.Text.Json.JsonSerializer.Deserialize<StateDto>(json, Utils.Options);
+        var state = JsonSerializer.Deserialize<StateDto>(json);
 
         Assert.NotNull(state);
         Assert.Equal(fakeData.CreateState.Id, state.Id);
@@ -73,7 +77,7 @@ public class StateControllerTest : ServerBase<Program>, IClassFixture<Server<Pro
 
         var data = fakeData.CreateState;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -97,7 +101,7 @@ public class StateControllerTest : ServerBase<Program>, IClassFixture<Server<Pro
 
         var data = fakeData.UpdateState;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 

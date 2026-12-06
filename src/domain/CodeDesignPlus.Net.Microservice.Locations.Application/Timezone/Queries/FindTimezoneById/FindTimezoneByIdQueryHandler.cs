@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Timezone.Queries.FindTimezoneById;
 
-public class FindTimezoneByIdQueryHandler(ITimezoneRepository repository, IMapper mapper, ICacheManager cacheManager): IRequestHandler<FindTimezoneByIdQuery, TimezoneDto>
+public class FindTimezoneByIdQueryHandler(ITimezoneRepository repository, IMapper mapper, ICacheManager cacheManager): IQueryHandler<FindTimezoneByIdQuery, TimezoneDto>
 {
-    public async Task<TimezoneDto> Handle(FindTimezoneByIdQuery request, CancellationToken cancellationToken)
+    public async ValueTask<TimezoneDto> Handle(FindTimezoneByIdQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 

@@ -1,6 +1,5 @@
 using System.Reflection;
-using JsonSerializer = System.Text.Json.JsonSerializer;
-using JsonSerializerOptions = System.Text.Json.JsonSerializerOptions;
+using JsonSerializer = CodeDesignPlus.Net.Serializers.JsonSerializer;
 using CodeDesignPlus.Net.Core.Abstractions;
 using CodeDesignPlus.Net.Microservice.Locations.Domain;
 using CodeDesignPlus.Net.Microservice.Locations.Domain.Repositories;
@@ -144,7 +143,8 @@ public class LocationSeedService(
         var assembly = Assembly.GetExecutingAssembly();
         var resourceName = assembly.GetManifestResourceNames().First(n => n.EndsWith(fileName));
         using var stream = assembly.GetManifestResourceStream(resourceName)!;
-        return JsonSerializer.Deserialize<T>(stream, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+        using var reader = new StreamReader(stream);
+        return JsonSerializer.Deserialize<T>(reader.ReadToEnd());
     }
 }
 

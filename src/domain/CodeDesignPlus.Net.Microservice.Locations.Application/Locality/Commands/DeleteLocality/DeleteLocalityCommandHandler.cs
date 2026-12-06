@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Locality.Commands.DeleteLocality;
 
-public class DeleteLocalityCommandHandler(ILocalityRepository repository, IUserContext user, IPubSub pubsub, INeighborhoodRepository neighborhoods, ICacheManager cache) : IRequestHandler<DeleteLocalityCommand>
+public class DeleteLocalityCommandHandler(ILocalityRepository repository, IUserContext user, IPubSub pubsub, INeighborhoodRepository neighborhoods, ICacheManager cache) : ICommandHandler<DeleteLocalityCommand>
 {
-    public async Task Handle(DeleteLocalityCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(DeleteLocalityCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -20,5 +20,7 @@ public class DeleteLocalityCommandHandler(ILocalityRepository repository, IUserC
         await cache.RemoveAsync(CacheKeys.ById(aggregate.Id));
 
         await pubsub.PublishAsync(aggregate.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

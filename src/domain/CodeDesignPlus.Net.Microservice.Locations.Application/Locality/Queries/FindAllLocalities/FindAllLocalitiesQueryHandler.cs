@@ -2,9 +2,9 @@ using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Locality.Queries.FindAllLocalities;
 
-public class FindAllLocalitiesQueryHandler(ILocalityRepository repository, IMapper mapper) : IRequestHandler<FindAllLocalitiesQuery, Pagination<LocalityDto>>
+public class FindAllLocalitiesQueryHandler(ILocalityRepository repository, IMapper mapper) : IQueryHandler<FindAllLocalitiesQuery, Pagination<LocalityDto>>
 {
-    public async Task<Pagination<LocalityDto>> Handle(FindAllLocalitiesQuery request, CancellationToken cancellationToken)
+    public async ValueTask<Pagination<LocalityDto>> Handle(FindAllLocalitiesQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 

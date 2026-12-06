@@ -1,11 +1,11 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Currency.Queries.FindCurrencyById;
 
-public class FindCurrencyByIdQueryHandler(ICurrencyRepository repository, IMapper mapper, ICacheManager cacheManager): IRequestHandler<FindCurrencyByIdQuery, CurrencyDto>
+public class FindCurrencyByIdQueryHandler(ICurrencyRepository repository, IMapper mapper, ICacheManager cacheManager): IQueryHandler<FindCurrencyByIdQuery, CurrencyDto>
 {
 
     public const string Key = "FindCurrencyByIdQuery:{0}";
 
-    public async Task<CurrencyDto> Handle(FindCurrencyByIdQuery request, CancellationToken cancellationToken)
+    public async ValueTask<CurrencyDto> Handle(FindCurrencyByIdQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 

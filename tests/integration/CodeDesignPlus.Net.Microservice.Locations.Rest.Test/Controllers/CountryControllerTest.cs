@@ -3,7 +3,6 @@ using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.Country.DataTransferObjects;
 using CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Helpers;
 using Microsoft.VisualStudio.TestPlatform.TestHost;
-using NodaTime.Serialization.SystemTextJson;
 
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Controllers;
 
@@ -23,6 +22,11 @@ public class CountryControllerTest : ServerBase<Program>, IClassFixture<Server<P
             x.Add("RabbitMQ:UserName", "guest");
             x.Add("RabbitMQ:Password", "guest");
             x.Add("Security:ValidAudiences:0", Guid.NewGuid().ToString());
+            x.Add("Security:ValidIssuer", "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0");
+            x.Add("ServiceBus:Enable", "false");
+            x.Add("RabbitMQ:Enable", "true");
+            // The compose stack does not wait for RabbitMQ to accept connections; give the first connection up to 50 s.
+            x.Add("RabbitMQ:RetryInterval", "5000");
         };
     }
 
@@ -38,7 +42,7 @@ public class CountryControllerTest : ServerBase<Program>, IClassFixture<Server<P
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var countries = System.Text.Json.JsonSerializer.Deserialize<Pagination<CountryDto>>(json, Utils.Options);
+        var countries = JsonSerializer.Deserialize<Pagination<CountryDto>>(json);
 
         Assert.NotNull(countries);
         Assert.NotEmpty(countries.Data);
@@ -57,7 +61,7 @@ public class CountryControllerTest : ServerBase<Program>, IClassFixture<Server<P
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var country = System.Text.Json.JsonSerializer.Deserialize<CountryDto>(json, Utils.Options);
+        var country = JsonSerializer.Deserialize<CountryDto>(json);
 
         Assert.NotNull(country);
         Assert.Equal(this.fakeData.CreateCountry.Id, country.Id);
@@ -78,7 +82,7 @@ public class CountryControllerTest : ServerBase<Program>, IClassFixture<Server<P
 
         var data = this.fakeData.CreateCountry;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -107,7 +111,7 @@ public class CountryControllerTest : ServerBase<Program>, IClassFixture<Server<P
 
         var data = this.fakeData.UpdateCountry;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 

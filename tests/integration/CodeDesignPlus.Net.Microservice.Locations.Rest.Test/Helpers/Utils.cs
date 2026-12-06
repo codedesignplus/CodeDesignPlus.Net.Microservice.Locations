@@ -1,18 +1,11 @@
 using System;
-using System.Text.Json;
 using CodeDesignPlus.Net.Core.Abstractions;
-using NodaTime.Serialization.SystemTextJson;
 
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Helpers;
 
 
 public static class Utils
 {
-
-    public readonly static JsonSerializerOptions Options = new JsonSerializerOptions()
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-    }.ConfigureForNodaTime(DateTimeZoneProviders.Tzdb);
 
     public static async Task CreateCurrencyAsync(this HttpClient client, FakeData data)
     {
@@ -51,7 +44,7 @@ public static class Utils
 
     public static async Task CreateResourceAsync<T>(this HttpClient client, string service, T data)
     {
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -65,7 +58,7 @@ public static class Utils
 
         var json = await response.Content.ReadAsStringAsync();
 
-        return System.Text.Json.JsonSerializer.Deserialize<T>(json, Utils.Options)!;
+        return JsonSerializer.Deserialize<T>(json);
     }
 
     public static async Task<HttpResponseMessage> RequestAsync(this HttpClient client, string uri, HttpContent? content, HttpMethod method)

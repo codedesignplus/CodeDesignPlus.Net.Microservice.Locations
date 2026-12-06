@@ -28,7 +28,7 @@ public class CreateCurrencyCommandHandlerTest
     [Fact]
     public async Task Handle_RequestIsNull_ThrowsCodeDesignPlusException()
     {
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(null!, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(null!, CancellationToken.None));
 
         Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
         Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
