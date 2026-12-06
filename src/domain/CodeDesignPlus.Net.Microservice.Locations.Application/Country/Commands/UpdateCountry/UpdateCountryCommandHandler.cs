@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Country.Commands.UpdateCountry;
 
-public class UpdateCountryCommandHandler(ICountryRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : IRequestHandler<UpdateCountryCommand>
+public class UpdateCountryCommandHandler(ICountryRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : ICommandHandler<UpdateCountryCommand>
 {
-    public async Task Handle(UpdateCountryCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(UpdateCountryCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -22,5 +22,7 @@ public class UpdateCountryCommandHandler(ICountryRepository repository, IUserCon
 
 
         await pubsub.PublishAsync(aggregate.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Neighborhood.Queries.FindNeighborhoodById;
 
-public class FindNeighborhoodByIdQueryHandler(INeighborhoodRepository repository, IMapper mapper, ICacheManager cacheManager) : IRequestHandler<FindNeighborhoodByIdQuery, NeighborhoodDto>
+public class FindNeighborhoodByIdQueryHandler(INeighborhoodRepository repository, IMapper mapper, ICacheManager cacheManager) : IQueryHandler<FindNeighborhoodByIdQuery, NeighborhoodDto>
 {
-    public async Task<NeighborhoodDto> Handle(FindNeighborhoodByIdQuery request, CancellationToken cancellationToken)
+    public async ValueTask<NeighborhoodDto> Handle(FindNeighborhoodByIdQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 

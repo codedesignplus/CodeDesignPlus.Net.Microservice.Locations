@@ -35,7 +35,7 @@ public class LocalityControllerTest : ServerBase<Program>, IClassFixture<Server<
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var Localities = System.Text.Json.JsonSerializer.Deserialize<Pagination<LocalityDto>>(json, Utils.Options);
+        var Localities = JsonSerializer.Deserialize<Pagination<LocalityDto>>(json);
 
         Assert.NotNull(Localities);
         Assert.NotEmpty(Localities.Data);
@@ -54,7 +54,7 @@ public class LocalityControllerTest : ServerBase<Program>, IClassFixture<Server<
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var locality = System.Text.Json.JsonSerializer.Deserialize<LocalityDto>(json, Utils.Options);
+        var locality = JsonSerializer.Deserialize<LocalityDto>(json);
 
         Assert.NotNull(locality);
         Assert.Equal(fakeData.CreateLocality.Id, locality.Id);
@@ -69,7 +69,7 @@ public class LocalityControllerTest : ServerBase<Program>, IClassFixture<Server<
         
         var data = fakeData.CreateLocality;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -93,7 +93,7 @@ public class LocalityControllerTest : ServerBase<Program>, IClassFixture<Server<
 
         var data = fakeData.UpdateLocality;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 

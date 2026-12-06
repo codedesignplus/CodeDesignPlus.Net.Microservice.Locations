@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Region.Queries.GetRegionById;
 
-public class GetRegionByIdQueryHandler(IRegionRepository repository, IMapper mapper, ICacheManager cacheManager) : IRequestHandler<GetRegionByIdQuery, RegionDto>
+public class GetRegionByIdQueryHandler(IRegionRepository repository, IMapper mapper, ICacheManager cacheManager) : IQueryHandler<GetRegionByIdQuery, RegionDto>
 {
-    public async Task<RegionDto> Handle(GetRegionByIdQuery request, CancellationToken cancellationToken)
+    public async ValueTask<RegionDto> Handle(GetRegionByIdQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 

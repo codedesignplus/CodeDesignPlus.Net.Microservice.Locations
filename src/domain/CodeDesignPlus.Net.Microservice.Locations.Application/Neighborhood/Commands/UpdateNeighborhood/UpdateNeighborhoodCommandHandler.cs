@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Neighborhood.Commands.UpdateNeighborhood;
 
-public class UpdateNeighborhoodCommandHandler(INeighborhoodRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : IRequestHandler<UpdateNeighborhoodCommand>
+public class UpdateNeighborhoodCommandHandler(INeighborhoodRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : ICommandHandler<UpdateNeighborhoodCommand>
 {
-    public async Task Handle(UpdateNeighborhoodCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(UpdateNeighborhoodCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -21,5 +21,7 @@ public class UpdateNeighborhoodCommandHandler(INeighborhoodRepository repository
         await cache.RemoveAsync(CacheKeys.ById(aggregate.Id));
 
         await pubsub.PublishAsync(aggregate.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

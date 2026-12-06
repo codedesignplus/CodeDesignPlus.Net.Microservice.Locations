@@ -28,7 +28,7 @@ public class FindCurrencyByIdQueryHandlerTest
         FindCurrencyByIdQuery request = null!;
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
         
         Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
         Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
@@ -80,7 +80,7 @@ public class FindCurrencyByIdQueryHandlerTest
         repositoryMock.Setup(x => x.FindAsync<CurrencyAggregate>(request.Id, It.IsAny<CancellationToken>())).ReturnsAsync((CurrencyAggregate)null!);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.CurrencyNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.CurrencyNotFound.GetCode(), exception.Code);

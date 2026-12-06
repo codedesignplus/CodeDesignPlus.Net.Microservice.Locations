@@ -54,7 +54,7 @@ public class LocationRulesTest
 
         var handler = new DeleteStateCommandHandler(repository.Object, user.Object, pubsub.Object, cities.Object, cache.Object);
 
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(new DeleteStateCommand(id), CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(new DeleteStateCommand(id), CancellationToken.None));
 
         Assert.Equal(Errors.StateHasCities.GetCode(), exception.Code);
         repository.Verify(r => r.DeleteAsync<StateAggregate>(It.IsAny<Guid>(), It.IsAny<CancellationToken>()), Times.Never);
@@ -90,7 +90,7 @@ public class LocationRulesTest
 
         var handler = new DeleteRegionCommandHandler(repository.Object, user.Object, countries.Object, cache.Object);
 
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(new DeleteRegionCommand(id), CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(new DeleteRegionCommand(id), CancellationToken.None));
 
         Assert.Equal(Errors.RegionIsInUse.GetCode(), exception.Code);
         repository.Verify(r => r.DeleteAsync<RegionAggregate>(It.IsAny<Guid>(), It.IsAny<CancellationToken>()), Times.Never);

@@ -4,7 +4,6 @@ using CodeDesignPlus.Net.Microservice.Locations.Application.City.DataTransferObj
 using CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Helpers;
 using Ductus.FluentDocker.Commands;
 using Microsoft.VisualStudio.TestPlatform.TestHost;
-using NodaTime.Serialization.SystemTextJson;
 
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Controllers;
 
@@ -39,7 +38,7 @@ public class CityControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var cities = System.Text.Json.JsonSerializer.Deserialize<Pagination<CityDto>>(json, Utils.Options);
+        var cities = JsonSerializer.Deserialize<Pagination<CityDto>>(json);
 
         Assert.NotNull(cities);
         Assert.NotEmpty(cities.Data);
@@ -58,7 +57,7 @@ public class CityControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var city = System.Text.Json.JsonSerializer.Deserialize<CityDto>(json, Utils.Options);
+        var city = JsonSerializer.Deserialize<CityDto>(json);
 
         Assert.NotNull(city);
         Assert.Equal(fakeData.CreateCity.Id, city.Id);
@@ -74,7 +73,7 @@ public class CityControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
         
         var data = fakeData.CreateCity;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -98,7 +97,7 @@ public class CityControllerTest : ServerBase<Program>, IClassFixture<Server<Prog
 
         var data = fakeData.UpdateCity;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 

@@ -3,7 +3,6 @@ using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.State.DataTransferObjects;
 using CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Helpers;
 using Microsoft.VisualStudio.TestPlatform.TestHost;
-using NodaTime.Serialization.SystemTextJson;
 
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Controllers;
 
@@ -38,7 +37,7 @@ public class StateControllerTest : ServerBase<Program>, IClassFixture<Server<Pro
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var states = System.Text.Json.JsonSerializer.Deserialize<Pagination<StateDto>>(json, Utils.Options);
+        var states = JsonSerializer.Deserialize<Pagination<StateDto>>(json);
 
         Assert.NotNull(states);
         Assert.NotEmpty(states.Data);
@@ -57,7 +56,7 @@ public class StateControllerTest : ServerBase<Program>, IClassFixture<Server<Pro
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var state = System.Text.Json.JsonSerializer.Deserialize<StateDto>(json, Utils.Options);
+        var state = JsonSerializer.Deserialize<StateDto>(json);
 
         Assert.NotNull(state);
         Assert.Equal(fakeData.CreateState.Id, state.Id);
@@ -73,7 +72,7 @@ public class StateControllerTest : ServerBase<Program>, IClassFixture<Server<Pro
 
         var data = fakeData.CreateState;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -97,7 +96,7 @@ public class StateControllerTest : ServerBase<Program>, IClassFixture<Server<Pro
 
         var data = fakeData.UpdateState;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 

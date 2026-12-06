@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.State.Queries.FindStateById;
 
-public class FindStateByIdQueryHandler(IStateRepository repository, IMapper mapper, ICacheManager cacheManager) : IRequestHandler<FindStateByIdQuery, StateDto>
+public class FindStateByIdQueryHandler(IStateRepository repository, IMapper mapper, ICacheManager cacheManager) : IQueryHandler<FindStateByIdQuery, StateDto>
 {
-    public async Task<StateDto> Handle(FindStateByIdQuery request, CancellationToken cancellationToken)
+    public async ValueTask<StateDto> Handle(FindStateByIdQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 

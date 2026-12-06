@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Region.Commands.UpdateRegion;
 
-public class UpdateRegionCommandHandler(IRegionRepository repository, IUserContext user, ICacheManager cache) : IRequestHandler<UpdateRegionCommand>
+public class UpdateRegionCommandHandler(IRegionRepository repository, IUserContext user, ICacheManager cache) : ICommandHandler<UpdateRegionCommand>
 {
-    public async Task Handle(UpdateRegionCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(UpdateRegionCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -15,5 +15,7 @@ public class UpdateRegionCommandHandler(IRegionRepository repository, IUserConte
         await repository.UpdateAsync(aggregate, cancellationToken);
 
         await cache.RemoveAsync(CacheKeys.ById(aggregate.Id));
+
+        return Unit.Value;
     }
 }

@@ -1,9 +1,9 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Country.Queries.GetCountryById;
 
-public class GetCountryByIdQueryHandler(ICountryRepository repository, IMapper mapper, ICacheManager cacheManager) : IRequestHandler<GetCountryByIdQuery, CountryDto>
+public class GetCountryByIdQueryHandler(ICountryRepository repository, IMapper mapper, ICacheManager cacheManager) : IQueryHandler<GetCountryByIdQuery, CountryDto>
 {
     public const string Key = "GetCountryByIdQuery:{0}";
-    public async Task<CountryDto> Handle(GetCountryByIdQuery request, CancellationToken cancellationToken)
+    public async ValueTask<CountryDto> Handle(GetCountryByIdQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 

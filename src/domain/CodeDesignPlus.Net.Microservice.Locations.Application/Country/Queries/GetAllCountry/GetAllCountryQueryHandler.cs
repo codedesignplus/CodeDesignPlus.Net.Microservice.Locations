@@ -8,9 +8,9 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Application.Country.Queries.
 /// Quien necesita la lista completa (los desplegables) la pide con un límite alto. Sin caché a propósito, como
 /// Regiones: son pocos documentos, y una clave por combinación de filtro, página y orden cuesta más de lo que ahorra.
 /// </summary>
-public class GetAllCountryQueryHandler(ICountryRepository repository, IMapper mapper) : IRequestHandler<GetAllCountryQuery, Pagination<CountryDto>>
+public class GetAllCountryQueryHandler(ICountryRepository repository, IMapper mapper) : IQueryHandler<GetAllCountryQuery, Pagination<CountryDto>>
 {
-    public async Task<Pagination<CountryDto>> Handle(GetAllCountryQuery request, CancellationToken cancellationToken)
+    public async ValueTask<Pagination<CountryDto>> Handle(GetAllCountryQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 

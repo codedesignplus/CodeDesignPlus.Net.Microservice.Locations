@@ -3,17 +3,11 @@ using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.Neighborhood.DataTransferObjects;
 using CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Helpers;
 using Microsoft.VisualStudio.TestPlatform.TestHost;
-using NodaTime.Serialization.SystemTextJson;
 
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Controllers;
 
 public class NeighborhoodControllerTest : ServerBase<Program>, IClassFixture<Server<Program>>
 {
-    private readonly System.Text.Json.JsonSerializerOptions options = new System.Text.Json.JsonSerializerOptions()
-    {
-        PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase,
-    }.ConfigureForNodaTime(DateTimeZoneProviders.Tzdb);
-
     private readonly FakeData fakeData = new();
 
     public NeighborhoodControllerTest(Server<Program> server) : base(server)
@@ -43,7 +37,7 @@ public class NeighborhoodControllerTest : ServerBase<Program>, IClassFixture<Ser
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var neighborhoods = System.Text.Json.JsonSerializer.Deserialize<Pagination<NeighborhoodDto>>(json, Utils.Options);
+        var neighborhoods = JsonSerializer.Deserialize<Pagination<NeighborhoodDto>>(json);
 
         Assert.NotNull(neighborhoods);
         Assert.NotEmpty(neighborhoods.Data);
@@ -62,7 +56,7 @@ public class NeighborhoodControllerTest : ServerBase<Program>, IClassFixture<Ser
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var neighborhood = System.Text.Json.JsonSerializer.Deserialize<NeighborhoodDto>(json, Utils.Options);
+        var neighborhood = JsonSerializer.Deserialize<NeighborhoodDto>(json);
 
         Assert.NotNull(neighborhood);
         Assert.Equal(fakeData.CreateNeighborhood.Id, neighborhood.Id);
@@ -77,7 +71,7 @@ public class NeighborhoodControllerTest : ServerBase<Program>, IClassFixture<Ser
 
         var data = fakeData.CreateNeighborhood;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -101,7 +95,7 @@ public class NeighborhoodControllerTest : ServerBase<Program>, IClassFixture<Ser
 
         var data = fakeData.UpdateNeighborhood;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 

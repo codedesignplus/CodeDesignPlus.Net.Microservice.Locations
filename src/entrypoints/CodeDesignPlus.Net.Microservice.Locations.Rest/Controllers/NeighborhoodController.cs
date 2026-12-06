@@ -4,16 +4,27 @@ using CodeDesignPlus.Net.Microservice.Locations.Application.Neighborhood.DataTra
 
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 
+/// <summary>
+/// Neighborhoods: the neighborhoods of a locality, the last level of the location hierarchy.
+/// </summary>
+/// <remarks>
+/// Reading the catalog needs no token; changing it needs one.
+/// </remarks>
+/// <param name="mediator">Mediator instance for sending commands and queries.</param>
+/// <param name="mapper">Mapper instance for mapping between DTOs and commands/queries.</param>
 [Route("api/[controller]")]
 [ApiController]
 public class NeighborhoodController(IMediator mediator, IMapper mapper) : ControllerBase
 {
     /// <summary>
-    /// Get all Neighborhoods.
+    /// Lists the neighborhoods
     /// </summary>
-    /// <param name="criteria">Criteria for filtering and sorting the Neighborhoods.</param>
+    /// <remarks>
+    /// Filter, sort and page with the query parameters. The list always needs the locality: without the filter <c>IdLocality</c> it comes back empty. For example, the neighborhoods of the Comuna 2 of Cali: <c>filters=IdLocality=510469d8-c962-4fde-a5fe-b048f4ad801e&amp;orderBy=Name</c>.
+    /// </remarks>
+    /// <param name="criteria">Filters, order and paging.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>Collection of Neighborhoods.</returns>
+    /// <returns>A page of neighborhoods.</returns>
     [HttpGet]
     [AllowAnonymous]
     [ProducesResponseType<Pagination<NeighborhoodDto>>(StatusCodes.Status200OK)]
@@ -25,11 +36,11 @@ public class NeighborhoodController(IMediator mediator, IMapper mapper) : Contro
     }
 
     /// <summary>
-    /// Get a Neighborhood by its ID.
+    /// Gets a neighborhood
     /// </summary>
-    /// <param name="id">The unique identifier of the Neighborhood.</param>
+    /// <param name="id">The identifier of the neighborhood.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>The Neighborhood.</returns>
+    /// <returns>The neighborhood.</returns>
     [HttpGet("{id}")]
     [AllowAnonymous]
     [ProducesResponseType<NeighborhoodDto>(StatusCodes.Status200OK)]
@@ -41,12 +52,16 @@ public class NeighborhoodController(IMediator mediator, IMapper mapper) : Contro
     }
 
     /// <summary>
-    /// Create a new Neighborhood.
+    /// Creates a neighborhood
     /// </summary>
-    /// <param name="data">Data for creating the Neighborhood.</param>
+    /// <remarks>
+    /// The locality must exist. The neighborhood is created active. The client generates the identifier, so the request can be sent again safely after a network failure: a second request with the same identifier changes nothing.
+    /// </remarks>
+    /// <param name="data">The neighborhood.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The neighborhood was created.</returns>
     [HttpPost]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateNeighborhood([FromBody] CreateNeighborhoodDto data, CancellationToken cancellationToken)
     {
         await mediator.Send(mapper.Map<CreateNeighborhoodCommand>(data), cancellationToken);
@@ -55,13 +70,17 @@ public class NeighborhoodController(IMediator mediator, IMapper mapper) : Contro
     }
 
     /// <summary>
-    /// Update an existing Neighborhood.
+    /// Updates a neighborhood
     /// </summary>
-    /// <param name="id">The unique identifier of the Neighborhood.</param>
-    /// <param name="data">Data for updating the Neighborhood.</param>
+    /// <remarks>
+    /// The locality must exist.
+    /// </remarks>
+    /// <param name="id">The identifier of the neighborhood.</param>
+    /// <param name="data">The new data of the neighborhood.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The neighborhood was updated.</returns>
     [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateNeighborhood(Guid id, [FromBody] UpdateNeighborhoodDto data, CancellationToken cancellationToken)
     {
         data.Id = id;
@@ -72,12 +91,13 @@ public class NeighborhoodController(IMediator mediator, IMapper mapper) : Contro
     }
 
     /// <summary>
-    /// Delete an existing Neighborhood.
+    /// Deletes a neighborhood
     /// </summary>
-    /// <param name="id">The unique identifier of the Neighborhood.</param>
+    /// <param name="id">The identifier of the neighborhood.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The neighborhood was deleted.</returns>
     [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteNeighborhood(Guid id, CancellationToken cancellationToken)
     {
         await mediator.Send(new DeleteNeighborhoodCommand(id), cancellationToken);

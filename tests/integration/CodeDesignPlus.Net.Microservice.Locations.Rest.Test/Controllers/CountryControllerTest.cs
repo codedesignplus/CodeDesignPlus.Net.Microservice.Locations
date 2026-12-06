@@ -3,7 +3,6 @@ using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Locations.Application.Country.DataTransferObjects;
 using CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Helpers;
 using Microsoft.VisualStudio.TestPlatform.TestHost;
-using NodaTime.Serialization.SystemTextJson;
 
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Test.Controllers;
 
@@ -38,7 +37,7 @@ public class CountryControllerTest : ServerBase<Program>, IClassFixture<Server<P
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var countries = System.Text.Json.JsonSerializer.Deserialize<Pagination<CountryDto>>(json, Utils.Options);
+        var countries = JsonSerializer.Deserialize<Pagination<CountryDto>>(json);
 
         Assert.NotNull(countries);
         Assert.NotEmpty(countries.Data);
@@ -57,7 +56,7 @@ public class CountryControllerTest : ServerBase<Program>, IClassFixture<Server<P
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var country = System.Text.Json.JsonSerializer.Deserialize<CountryDto>(json, Utils.Options);
+        var country = JsonSerializer.Deserialize<CountryDto>(json);
 
         Assert.NotNull(country);
         Assert.Equal(this.fakeData.CreateCountry.Id, country.Id);
@@ -78,7 +77,7 @@ public class CountryControllerTest : ServerBase<Program>, IClassFixture<Server<P
 
         var data = this.fakeData.CreateCountry;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -107,7 +106,7 @@ public class CountryControllerTest : ServerBase<Program>, IClassFixture<Server<P
 
         var data = this.fakeData.UpdateCountry;
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, Utils.Options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 

@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Country.Commands.DeleteCountry;
 
-public class DeleteCountryCommandHandler(ICountryRepository repository, IUserContext user, IPubSub pubsub, IStateRepository states, ICacheManager cache) : IRequestHandler<DeleteCountryCommand>
+public class DeleteCountryCommandHandler(ICountryRepository repository, IUserContext user, IPubSub pubsub, IStateRepository states, ICacheManager cache) : ICommandHandler<DeleteCountryCommand>
 {
-    public async Task Handle(DeleteCountryCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(DeleteCountryCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -21,5 +21,7 @@ public class DeleteCountryCommandHandler(ICountryRepository repository, IUserCon
 
 
         await pubsub.PublishAsync(aggregate.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

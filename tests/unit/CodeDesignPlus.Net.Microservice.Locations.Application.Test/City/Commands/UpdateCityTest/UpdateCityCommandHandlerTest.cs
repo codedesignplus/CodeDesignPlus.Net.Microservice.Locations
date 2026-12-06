@@ -28,7 +28,7 @@ public class UpdateCityCommandHandlerTest
     [Fact]
     public async Task Handle_RequestIsNull_ThrowsCodeDesignPlusException()
     {
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(null!, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(null!, CancellationToken.None));
 
         Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
         Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
@@ -41,7 +41,7 @@ public class UpdateCityCommandHandlerTest
         var command = fakeData.UpdateCityCommand;
         repositoryMock.Setup(r => r.FindAsync<CityAggregate>(command.Id, It.IsAny<CancellationToken>())).ReturnsAsync((CityAggregate)null!);
 
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(command, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(command, CancellationToken.None));
 
         Assert.Equal(Errors.CityNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.CityNotFound.GetCode(), exception.Code);
@@ -56,7 +56,7 @@ public class UpdateCityCommandHandlerTest
         repositoryMock.Setup(r => r.FindAsync<CityAggregate>(command.Id, It.IsAny<CancellationToken>())).ReturnsAsync(city);
         repositoryMock.Setup(r => r.ExistsAsync<StateAggregate>(command.IdState, It.IsAny<CancellationToken>())).ReturnsAsync(false);
 
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(command, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(command, CancellationToken.None));
 
         Assert.Equal(Errors.StateNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.StateNotFound.GetCode(), exception.Code);

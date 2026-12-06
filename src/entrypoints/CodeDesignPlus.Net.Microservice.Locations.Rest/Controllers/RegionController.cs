@@ -5,8 +5,11 @@ using CodeDesignPlus.Net.Microservice.Locations.Application.Region.DataTransferO
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 
 /// <summary>
-/// Service for managing the Regions.
+/// Regions: the continents of the world and their subregions, used to group the countries.
 /// </summary>
+/// <remarks>
+/// Reading the catalog needs no token; changing it needs one.
+/// </remarks>
 /// <param name="mediator">Mediator instance for sending commands and queries.</param>
 /// <param name="mapper">Mapper instance for mapping between DTOs and commands/queries.</param>
 [Route("api/[controller]")]
@@ -14,11 +17,14 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 public class RegionController(IMediator mediator, IMapper mapper) : ControllerBase
 {
     /// <summary>
-    /// Get all Regions.
+    /// Lists the regions
     /// </summary>
-    /// <param name="criteria">Criteria for filtering and sorting the Regions.</param>
+    /// <remarks>
+    /// Filter, sort and page with the query parameters. For example, the active regions by name: <c>filters=IsActive=true&amp;orderBy=Name</c>.
+    /// </remarks>
+    /// <param name="criteria">Filters, order and paging.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>Collection of Regions.</returns>
+    /// <returns>A page of regions.</returns>
     [HttpGet]
     [AllowAnonymous]
     [ProducesResponseType<Pagination<RegionDto>>(StatusCodes.Status200OK)]
@@ -30,11 +36,11 @@ public class RegionController(IMediator mediator, IMapper mapper) : ControllerBa
     }
 
     /// <summary>
-    /// Get a Region by its ID.
+    /// Gets a region
     /// </summary>
-    /// <param name="id">The unique identifier of the Region.</param>
+    /// <param name="id">The identifier of the region.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>The Region.</returns>
+    /// <returns>The region.</returns>
     [HttpGet("{id}")]
     [AllowAnonymous]
     [ProducesResponseType<RegionDto>(StatusCodes.Status200OK)]
@@ -46,12 +52,16 @@ public class RegionController(IMediator mediator, IMapper mapper) : ControllerBa
     }
 
     /// <summary>
-    /// Create a new Region.
+    /// Creates a region
     /// </summary>
-    /// <param name="data">Data for creating the Region.</param>
+    /// <remarks>
+    /// The client generates the identifier, so the request can be sent again safely after a network failure: a second request with the same identifier changes nothing.
+    /// </remarks>
+    /// <param name="data">The region.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The region was created.</returns>
     [HttpPost]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateRegion([FromBody] CreateRegionDto data, CancellationToken cancellationToken)
     {
         await mediator.Send(mapper.Map<CreateRegionCommand>(data), cancellationToken);
@@ -60,13 +70,14 @@ public class RegionController(IMediator mediator, IMapper mapper) : ControllerBa
     }
 
     /// <summary>
-    /// Update an existing Region.
+    /// Updates a region
     /// </summary>
-    /// <param name="id">The unique identifier of the Region.</param>
-    /// <param name="data">Data for updating the Region.</param>
+    /// <param name="id">The identifier of the region.</param>
+    /// <param name="data">The new data of the region.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The region was updated.</returns>
     [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateRegion(Guid id, [FromBody] UpdateRegionDto data, CancellationToken cancellationToken)
     {
         data.Id = id;
@@ -77,12 +88,16 @@ public class RegionController(IMediator mediator, IMapper mapper) : ControllerBa
     }
 
     /// <summary>
-    /// Delete an existing Region. It fails if any country uses it.
+    /// Deletes a region
     /// </summary>
-    /// <param name="id">The unique identifier of the Region.</param>
+    /// <remarks>
+    /// A region that a country belongs to cannot be deleted.
+    /// </remarks>
+    /// <param name="id">The identifier of the region.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The region was deleted.</returns>
     [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteRegion(Guid id, CancellationToken cancellationToken)
     {
         await mediator.Send(new DeleteRegionCommand(id), cancellationToken);

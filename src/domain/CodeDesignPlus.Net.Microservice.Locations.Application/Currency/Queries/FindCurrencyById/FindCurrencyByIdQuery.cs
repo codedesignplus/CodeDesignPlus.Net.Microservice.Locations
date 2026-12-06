@@ -1,6 +1,6 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Currency.Queries.FindCurrencyById;
 
-public record FindCurrencyByIdQuery(Guid Id) : IRequest<CurrencyDto>;
+public record FindCurrencyByIdQuery(Guid Id) : IQuery<CurrencyDto>;
 
 public class Validator : AbstractValidator<FindCurrencyByIdQuery>
 {

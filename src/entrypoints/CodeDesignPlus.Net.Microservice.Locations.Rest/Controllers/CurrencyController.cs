@@ -6,8 +6,11 @@ using CodeDesignPlus.Net.Microservice.Locations.Application.Currency.DataTransfe
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 
 /// <summary>
-/// Service for managing the Currencies.
+/// Currencies: the ISO 4217 catalog. Each country points to its official currency, and amounts are written with its symbol and decimal digits.
 /// </summary>
+/// <remarks>
+/// Reading the catalog needs no token; changing it needs one.
+/// </remarks>
 /// <param name="mediator">Mediator instance for sending commands and queries.</param>
 /// <param name="mapper">Mapper instance for mapping between DTOs and commands/queries.</param>
 [Route("api/[controller]")]
@@ -15,11 +18,14 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 public class CurrencyController(IMediator mediator, IMapper mapper) : ControllerBase
 {
     /// <summary>
-    /// Get all Currencies.
+    /// Lists the currencies
     /// </summary>
-    /// <param name="criteria">Criteria for filtering and sorting the Currencies.</param>
+    /// <remarks>
+    /// Filter, sort and page with the query parameters. For example, the active currencies by code: <c>filters=IsActive=true&amp;orderBy=Code</c>.
+    /// </remarks>
+    /// <param name="criteria">Filters, order and paging.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>Collection of Currencies.</returns>
+    /// <returns>A page of currencies.</returns>
     [HttpGet]
     [AllowAnonymous]
     [ProducesResponseType<Pagination<CurrencyDto>>(StatusCodes.Status200OK)]
@@ -31,11 +37,11 @@ public class CurrencyController(IMediator mediator, IMapper mapper) : Controller
     }
 
     /// <summary>
-    /// Get a Currency by its ID.
+    /// Gets a currency
     /// </summary>
-    /// <param name="id">The unique identifier of the Currency.</param>
+    /// <param name="id">The identifier of the currency.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>The Currency.</returns>
+    /// <returns>The currency.</returns>
     [HttpGet("{id}")]
     [AllowAnonymous]
     [ProducesResponseType<CurrencyDto>(StatusCodes.Status200OK)]
@@ -47,12 +53,16 @@ public class CurrencyController(IMediator mediator, IMapper mapper) : Controller
     }
 
     /// <summary>
-    /// Create a new Currency.
+    /// Creates a currency
     /// </summary>
-    /// <param name="data">Data for creating the Currency.</param>
+    /// <remarks>
+    /// The currency is created active. The client generates the identifier, so the request can be sent again safely after a network failure: a second request with the same identifier changes nothing.
+    /// </remarks>
+    /// <param name="data">The currency.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The currency was created.</returns>
     [HttpPost]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateCurrency([FromBody] CreateCurrencyDto data, CancellationToken cancellationToken)
     {
         await mediator.Send(mapper.Map<CreateCurrencyCommand>(data), cancellationToken);
@@ -61,13 +71,14 @@ public class CurrencyController(IMediator mediator, IMapper mapper) : Controller
     }
 
     /// <summary>
-    /// Update an existing Currency.
+    /// Updates a currency
     /// </summary>
-    /// <param name="id">The unique identifier of the Currency.</param>
-    /// <param name="data">Data for updating the Currency.</param>
+    /// <param name="id">The identifier of the currency.</param>
+    /// <param name="data">The new data of the currency.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The currency was updated.</returns>
     [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateCurrency(Guid id, [FromBody] UpdateCurrencyDto data, CancellationToken cancellationToken)
     {
         data.Id = id;
@@ -78,12 +89,16 @@ public class CurrencyController(IMediator mediator, IMapper mapper) : Controller
     }
 
     /// <summary>
-    /// Delete an existing Currency.
+    /// Deletes a currency
     /// </summary>
-    /// <param name="id">The unique identifier of the Currency.</param>
+    /// <remarks>
+    /// A currency that is the official currency of a country cannot be deleted.
+    /// </remarks>
+    /// <param name="id">The identifier of the currency.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The currency was deleted.</returns>
     [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteCurrency(Guid id, CancellationToken cancellationToken)
     {
         await mediator.Send(new DeleteCurrencyCommand(id), cancellationToken);

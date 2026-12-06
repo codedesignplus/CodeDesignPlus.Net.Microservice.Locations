@@ -8,9 +8,9 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Application.Currency.Queries
 /// Quien necesita la lista completa (los desplegables) la pide con un límite alto. Sin caché a propósito, como
 /// Regiones: son pocos documentos, y una clave por combinación de filtro, página y orden cuesta más de lo que ahorra.
 /// </summary>
-public class GetAllCurrenciesQueryHandler(ICurrencyRepository repository, IMapper mapper) : IRequestHandler<GetAllCurrenciesQuery, Pagination<CurrencyDto>>
+public class GetAllCurrenciesQueryHandler(ICurrencyRepository repository, IMapper mapper) : IQueryHandler<GetAllCurrenciesQuery, Pagination<CurrencyDto>>
 {
-    public async Task<Pagination<CurrencyDto>> Handle(GetAllCurrenciesQuery request, CancellationToken cancellationToken)
+    public async ValueTask<Pagination<CurrencyDto>> Handle(GetAllCurrenciesQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 

@@ -28,7 +28,7 @@ public class UpdateNeighborhoodCommandHandlerTest
         UpdateNeighborhoodCommand request = null!;
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
         Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
@@ -45,7 +45,7 @@ public class UpdateNeighborhoodCommandHandlerTest
             .ReturnsAsync((NeighborhoodAggregate)null!);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.NeighborhoodNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.NeighborhoodNotFound.GetCode(), exception.Code);
@@ -66,7 +66,7 @@ public class UpdateNeighborhoodCommandHandlerTest
             .ReturnsAsync(false);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.LocalityNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.LocalityNotFound.GetCode(), exception.Code);

@@ -33,7 +33,7 @@ public class UpdateCountryCommandHandlerTest
         var cancellationToken = CancellationToken.None;
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, cancellationToken));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, cancellationToken));
 
         Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
         Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
@@ -52,7 +52,7 @@ public class UpdateCountryCommandHandlerTest
             .ReturnsAsync((CountryAggregate)null!);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, cancellationToken));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, cancellationToken));
 
         Assert.Equal(Errors.CountryNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.CountryNotFound.GetCode(), exception.Code);
@@ -75,7 +75,7 @@ public class UpdateCountryCommandHandlerTest
             .ReturnsAsync(false);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, cancellationToken));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, cancellationToken));
 
         Assert.Equal(Errors.CurrencyNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.CurrencyNotFound.GetCode(), exception.Code);

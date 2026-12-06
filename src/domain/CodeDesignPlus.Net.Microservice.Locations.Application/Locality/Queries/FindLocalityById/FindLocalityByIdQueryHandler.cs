@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Locality.Queries.FindLocalityById;
 
-public class FindLocalityByIdQueryHandler(ILocalityRepository repository, IMapper mapper, ICacheManager cacheManager) : IRequestHandler<FindLocalityByIdQuery, LocalityDto>
+public class FindLocalityByIdQueryHandler(ILocalityRepository repository, IMapper mapper, ICacheManager cacheManager) : IQueryHandler<FindLocalityByIdQuery, LocalityDto>
 {
-    public async Task<LocalityDto> Handle(FindLocalityByIdQuery request, CancellationToken cancellationToken)
+    public async ValueTask<LocalityDto> Handle(FindLocalityByIdQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 

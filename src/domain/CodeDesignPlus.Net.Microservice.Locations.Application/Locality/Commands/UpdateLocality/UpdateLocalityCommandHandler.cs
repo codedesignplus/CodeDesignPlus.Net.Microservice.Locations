@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Locality.Commands.UpdateLocality;
 
-public class UpdateLocalityCommandHandler(ILocalityRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : IRequestHandler<UpdateLocalityCommand>
+public class UpdateLocalityCommandHandler(ILocalityRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : ICommandHandler<UpdateLocalityCommand>
 {
-    public async Task Handle(UpdateLocalityCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(UpdateLocalityCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -21,5 +21,7 @@ public class UpdateLocalityCommandHandler(ILocalityRepository repository, IUserC
         await cache.RemoveAsync(CacheKeys.ById(aggregate.Id));
 
         await pubsub.PublishAsync(aggregate.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

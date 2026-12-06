@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Currency.Commands.UpdateCurrency;
 
-public class UpdateCurrencyCommandHandler(ICurrencyRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : IRequestHandler<UpdateCurrencyCommand>
+public class UpdateCurrencyCommandHandler(ICurrencyRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : ICommandHandler<UpdateCurrencyCommand>
 {
-    public async Task Handle(UpdateCurrencyCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(UpdateCurrencyCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -18,5 +18,7 @@ public class UpdateCurrencyCommandHandler(ICurrencyRepository repository, IUserC
 
 
         await pubsub.PublishAsync(aggregate.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

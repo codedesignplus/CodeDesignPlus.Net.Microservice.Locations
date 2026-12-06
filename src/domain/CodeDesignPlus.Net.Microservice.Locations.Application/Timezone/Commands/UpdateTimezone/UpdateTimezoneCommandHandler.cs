@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.Timezone.Commands.UpdateTimezone;
 
-public class UpdateTimezoneCommandHandler(ITimezoneRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : IRequestHandler<UpdateTimezoneCommand>
+public class UpdateTimezoneCommandHandler(ITimezoneRepository repository, IUserContext user, IPubSub pubsub, ICacheManager cache) : ICommandHandler<UpdateTimezoneCommand>
 {
-    public async Task Handle(UpdateTimezoneCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(UpdateTimezoneCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -17,5 +17,7 @@ public class UpdateTimezoneCommandHandler(ITimezoneRepository repository, IUserC
         await cache.RemoveAsync(CacheKeys.ById(client.Id));
 
         await pubsub.PublishAsync(client.GetAndClearEvents(), cancellationToken);
+
+        return Unit.Value;
     }
 }

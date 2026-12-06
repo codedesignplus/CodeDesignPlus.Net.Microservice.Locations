@@ -28,7 +28,7 @@ public class FindNeighborhoodByIdQueryHandlerTest
         FindNeighborhoodByIdQuery request = null!;
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public class FindNeighborhoodByIdQueryHandlerTest
         repositoryMock.Setup(x => x.FindAsync<NeighborhoodAggregate>(request.Id, It.IsAny<CancellationToken>())).ReturnsAsync((NeighborhoodAggregate)null!);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.NeighborhoodNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.NeighborhoodNotFound.GetCode(), exception.Code);

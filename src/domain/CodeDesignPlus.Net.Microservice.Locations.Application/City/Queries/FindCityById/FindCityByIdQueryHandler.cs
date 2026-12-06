@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Locations.Application.City.Queries.FindCityById;
 
-public class FindCityByIdQueryHandler(ICityRepository repository, IMapper mapper, ICacheManager cacheManager) : IRequestHandler<FindCityByIdQuery, CityDto>
+public class FindCityByIdQueryHandler(ICityRepository repository, IMapper mapper, ICacheManager cacheManager) : IQueryHandler<FindCityByIdQuery, CityDto>
 {
-    public async Task<CityDto> Handle(FindCityByIdQuery request, CancellationToken cancellationToken)
+    public async ValueTask<CityDto> Handle(FindCityByIdQuery request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 

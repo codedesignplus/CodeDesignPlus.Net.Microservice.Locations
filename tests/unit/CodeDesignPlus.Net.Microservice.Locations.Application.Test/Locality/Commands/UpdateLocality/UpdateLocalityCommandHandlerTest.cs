@@ -33,7 +33,7 @@ public class UpdateLocalityCommandHandlerTest
         UpdateLocalityCommand request = null!;
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.InvalidRequest.GetMessage(), exception.Message);
         Assert.Equal(Errors.InvalidRequest.GetCode(), exception.Code);
@@ -48,7 +48,7 @@ public class UpdateLocalityCommandHandlerTest
         repositoryMock.Setup(r => r.FindAsync<LocalityAggregate>(request.Id, It.IsAny<CancellationToken>())).ReturnsAsync((LocalityAggregate)null!);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.LocalityNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.LocalityNotFound.GetCode(), exception.Code);
@@ -65,7 +65,7 @@ public class UpdateLocalityCommandHandlerTest
         repositoryMock.Setup(r => r.ExistsAsync<CityAggregate>(request.IdCity, It.IsAny<CancellationToken>())).ReturnsAsync(false);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(() => handler.Handle(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<CodeDesignPlusException>(async () => await handler.Handle(request, CancellationToken.None));
 
         Assert.Equal(Errors.CityNotFound.GetMessage(), exception.Message);
         Assert.Equal(Errors.CityNotFound.GetCode(), exception.Code);

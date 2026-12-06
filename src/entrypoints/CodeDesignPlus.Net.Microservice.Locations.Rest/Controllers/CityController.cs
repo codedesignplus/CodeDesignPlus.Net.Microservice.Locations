@@ -5,8 +5,11 @@ using CodeDesignPlus.Net.Microservice.Locations.Application.City.DataTransferObj
 namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 
 /// <summary>
-/// Controller for managing the Cities.
+/// Cities: the cities and municipalities of a state, each with its time zone.
 /// </summary>
+/// <remarks>
+/// Reading the catalog needs no token; changing it needs one.
+/// </remarks>
 /// <param name="mediator">Mediator instance for sending commands and queries.</param>
 /// <param name="mapper">Mapper instance for mapping between DTOs and commands/queries.</param>
 [Route("api/[controller]")]
@@ -14,11 +17,14 @@ namespace CodeDesignPlus.Net.Microservice.Locations.Rest.Controllers;
 public class CityController(IMediator mediator, IMapper mapper) : ControllerBase
 {
     /// <summary>
-    /// Get all Cities.
+    /// Lists the cities
     /// </summary>
-    /// <param name="criteria">Criteria for filtering and sorting the Cities.</param>
+    /// <remarks>
+    /// Filter, sort and page with the query parameters. The list always needs the state: without the filter <c>IdState</c> it comes back empty. For example, the municipalities of Valle del Cauca: <c>filters=IdState=b93c7a8b-23b7-4ece-8304-214086ef9426&amp;orderBy=Name</c>.
+    /// </remarks>
+    /// <param name="criteria">Filters, order and paging.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>Collection of Cities.</returns>
+    /// <returns>A page of cities.</returns>
     [HttpGet]
     [AllowAnonymous]
     [ProducesResponseType<Pagination<CityDto>>(StatusCodes.Status200OK)]
@@ -30,11 +36,11 @@ public class CityController(IMediator mediator, IMapper mapper) : ControllerBase
     }
 
     /// <summary>
-    /// Get a City by its ID.
+    /// Gets a city
     /// </summary>
-    /// <param name="id">The unique identifier of the City.</param>
+    /// <param name="id">The identifier of the city.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>The City.</returns>
+    /// <returns>The city.</returns>
     [HttpGet("{id}")]
     [AllowAnonymous]
     [ProducesResponseType<CityDto>(StatusCodes.Status200OK)]
@@ -46,12 +52,16 @@ public class CityController(IMediator mediator, IMapper mapper) : ControllerBase
     }
 
     /// <summary>
-    /// Create a new City.
+    /// Creates a city
     /// </summary>
-    /// <param name="data">Data for creating the City.</param>
+    /// <remarks>
+    /// The state must exist. The city is created active. The client generates the identifier, so the request can be sent again safely after a network failure: a second request with the same identifier changes nothing.
+    /// </remarks>
+    /// <param name="data">The city.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The city was created.</returns>
     [HttpPost]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateCity([FromBody] CreateCityDto data, CancellationToken cancellationToken)
     {
         await mediator.Send(mapper.Map<CreateCityCommand>(data), cancellationToken);
@@ -60,13 +70,17 @@ public class CityController(IMediator mediator, IMapper mapper) : ControllerBase
     }
 
     /// <summary>
-    /// Update an existing City.
+    /// Updates a city
     /// </summary>
-    /// <param name="id">The unique identifier of the City.</param>
-    /// <param name="data">Data for updating the City.</param>
+    /// <remarks>
+    /// The state must exist.
+    /// </remarks>
+    /// <param name="id">The identifier of the city.</param>
+    /// <param name="data">The new data of the city.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The city was updated.</returns>
     [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateCity(Guid id, [FromBody] UpdateCityDto data, CancellationToken cancellationToken)
     {
         data.Id = id;
@@ -77,12 +91,16 @@ public class CityController(IMediator mediator, IMapper mapper) : ControllerBase
     }
 
     /// <summary>
-    /// Delete an existing City.
+    /// Deletes a city
     /// </summary>
-    /// <param name="id">The unique identifier of the City.</param>
+    /// <remarks>
+    /// A city that has localities cannot be deleted.
+    /// </remarks>
+    /// <param name="id">The identifier of the city.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>HTTP status code 204 (No Content).</returns>
+    /// <returns>The city was deleted.</returns>
     [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteCity(Guid id, CancellationToken cancellationToken)
     {
         await mediator.Send(new DeleteCityCommand(id), cancellationToken);
