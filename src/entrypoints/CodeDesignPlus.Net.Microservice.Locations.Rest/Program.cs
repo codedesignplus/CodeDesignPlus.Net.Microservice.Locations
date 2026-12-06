@@ -64,7 +64,6 @@ app.UseCors(builder => builder
 );
 
 app.UseTraceContext();
-app.UseTraceContext();
 app.UsePath();
 app.UseLanguageMiddleware();
 app.UseExceptionMiddleware();
